@@ -1,0 +1,6 @@
+.DS_Store
+*.log
+scratch/
+test_*
+mobile_*
+playwright_*
