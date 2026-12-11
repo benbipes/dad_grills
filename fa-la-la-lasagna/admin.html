@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#132A1F" />
+  <title>Host Admin — Fa la la la lasagna!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="admin-page">
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">🔐 Host Control Panel</div>
+      <h1>Fa la la la lasagna!</h1>
+      <p class="hero-sub">Domico's Lodge • Manage Entries, Reveal Timer & Vote Log</p>
+      <div class="hero-meta-row">
+        <a href="./index.html" class="meta-pill" style="text-decoration: none;">← Voting Page</a>
+        <button id="logout-btn" class="meta-pill hidden" type="button" style="cursor: pointer;">Log Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-container">
+    <div id="admin-setup-banner" class="notice-card closed hidden">
+      <strong>Connect Google Sheets Backend:</strong> Paste your deployed Google Apps Script Web App URL into <code>fa-la-la-lasagna/config.js</code> (see <code>google-apps-script/Code.gs</code> for the 2-minute steps).
+    </div>
+
+    <!-- PIN Login -->
+    <section id="login-panel" class="panel" style="max-width: 420px; margin: 24px auto;">
+      <h2>Host PIN Login</h2>
+      <p style="margin: 0 0 14px; font-size: 14px; color: var(--ink-muted);">
+        Enter the host PIN to add last-minute chefs, update dish names, control the 8:00 PM reveal, and inspect vote logs.
+      </p>
+      <form id="login-form" class="form-grid">
+        <div class="field">
+          <label for="pin-input">Host PIN</label>
+          <input id="pin-input" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Enter 4-digit PIN" required />
+        </div>
+        <button type="submit" class="btn btn-pine">Unlock Host Admin</button>
+      </form>
+    </section>
+
+    <!-- Authenticated Dashboard -->
+    <div id="dashboard" class="hidden">
+      <!-- Stats Strip -->
+      <div class="stats-strip">
+        <div class="stat-tile">
+          <div id="stat-dinner" class="stat-num">0</div>
+          <div class="stat-label">🍝 Dinner</div>
+        </div>
+        <div class="stat-tile">
+          <div id="stat-dessert" class="stat-num">0</div>
+          <div class="stat-label">🍰 Dessert</div>
+        </div>
+        <div class="stat-tile">
+          <div id="stat-ballots" class="stat-num">0</div>
+          <div class="stat-label">🗳️ Ballots</div>
+        </div>
+      </div>
+
+      <!-- Live Standings (Auto-Refreshing Every 3s) -->
+      <section class="panel">
+        <h2>
+          <span>🏆 Live Results</span>
+          <div class="action-row">
+            <span id="live-status-pill" class="live-status-pill">
+              <span class="pulse-dot"></span>
+              <span id="live-status-label">Live • 3s</span>
+            </span>
+            <button id="toggle-autorefresh-btn" type="button" class="btn btn-outline btn-sm">⏸ Pause</button>
+            <button id="toggle-spoilers-btn" type="button" class="btn btn-outline btn-sm">🙈 Hide</button>
+          </div>
+        </h2>
+        <div class="live-meta-bar">
+          <span id="live-leader-summary">Waiting for the first ballot…</span>
+          <span id="live-updated-at" style="font-variant-numeric: tabular-nums;">Updated —</span>
+        </div>
+        <div id="admin-standings"></div>
+      </section>
+
+      <!-- Quick-Add Last-Minute Entry -->
+      <section class="panel">
+        <h2>➕ Add Last-Minute Entry</h2>
+        <form id="add-entry-form" class="form-grid">
+          <div class="field">
+            <label>Category</label>
+            <div class="segmented-choice">
+              <button type="button" class="seg-opt active" data-add-cat="dinner">🍝 Dinner Lasagna</button>
+              <button type="button" class="seg-opt dessert" data-add-cat="dessert">🍰 Dessert Lasagna</button>
+            </div>
+          </div>
+          <div class="form-grid two-col">
+            <div class="field">
+              <label for="add-chef">Chef Name</label>
+              <input id="add-chef" type="text" placeholder="e.g., Aunt Maria" required />
+            </div>
+            <div class="field">
+              <label for="add-dish-num">Table / Dish #</label>
+              <input id="add-dish-num" type="number" min="1" step="1" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="add-lasagna">Lasagna Name</label>
+            <input id="add-lasagna" type="text" placeholder="e.g., Three-Cheese Truffle Lasagna" required />
+          </div>
+          <div class="field">
+            <label for="add-notes">Optional Tag / Allergy Note</label>
+            <input id="add-notes" type="text" placeholder="e.g., Gluten-free, Spicy, Contains nuts" />
+          </div>
+          <button type="submit" class="btn btn-primary">Add to Live Voting Page</button>
+        </form>
+      </section>
+
+      <!-- Current Entries List -->
+      <section class="panel">
+        <h2>
+          <span>📋 Manage Entries</span>
+          <span id="tbd-count-pill" class="tbd-badge hidden">0 Need Names</span>
+        </h2>
+        <div class="action-row" style="margin-bottom: 12px;">
+          <button type="button" class="btn btn-pine btn-sm filter-btn" data-filter="all">All</button>
+          <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="tbd">Needs Name</button>
+          <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="dinner">Dinner</button>
+          <button type="button" class="btn btn-outline btn-sm filter-btn" data-filter="dessert">Dessert</button>
+        </div>
+        <div id="admin-entries-list"></div>
+      </section>
+
+      <!-- Event Timing & 8 PM Reveal Controls -->
+      <section class="panel">
+        <h2>⏰ Voting & 8:00 PM Results Controls</h2>
+        <div id="status-summary" style="font-size: 13.5px; color: var(--ink-muted); margin-bottom: 14px;"></div>
+        <form id="settings-form" class="form-grid">
+          <div class="form-grid two-col">
+            <div class="field">
+              <label for="setting-voting">Voting Status</label>
+              <select id="setting-voting">
+                <option value="auto">Auto (Closes at Reveal Time)</option>
+                <option value="open">Force Open</option>
+                <option value="closed">Force Closed</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="setting-results">Results Visibility</label>
+              <select id="setting-results">
+                <option value="auto">Auto (After Voting + Public at 8 PM)</option>
+                <option value="revealed">Public for Everyone Now</option>
+                <option value="hidden">Keep Hidden from Guests</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="setting-reveal-at">Scheduled Results Reveal Time</label>
+            <input id="setting-reveal-at" type="datetime-local" required />
+          </div>
+          <button type="submit" class="btn btn-pine">Save Event Controls</button>
+        </form>
+      </section>
+
+      <!-- Vote Log -->
+      <section class="panel">
+        <h2>
+          <span>🧾 Vote Log</span>
+          <div class="action-row">
+            <button id="refresh-btn" type="button" class="btn btn-outline btn-sm">↻ Refresh</button>
+            <button id="export-csv-btn" type="button" class="btn btn-outline btn-sm">⬇ Export CSV</button>
+            <button id="reset-votes-btn" type="button" class="btn btn-danger btn-sm">Clear Votes</button>
+          </div>
+        </h2>
+        <div class="table-wrap">
+          <table class="vote-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Time</th>
+                <th>Dinner Pick</th>
+                <th>Dessert Pick</th>
+                <th>Device</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="vote-log-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- QR Code & Table Sign -->
+      <section class="panel">
+        <h2>📱 Share & Table QR Code</h2>
+        <div class="qr-wrap">
+          <img id="admin-qr-img" alt="Voting page QR code" />
+          <div id="share-url-text" style="font-size: 13.5px; font-weight: 700; color: var(--pine); word-break: break-all;"></div>
+          <div class="action-row" style="justify-content: center;">
+            <button id="copy-link-btn" type="button" class="btn btn-pine btn-sm">Copy Voting Link</button>
+            <a href="./print-sign.html" target="_blank" class="btn btn-gold btn-sm">🖨️ Printable Table Sign</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Edit Entry Modal -->
+  <div id="edit-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+    <div class="modal-card">
+      <h3 id="edit-modal-title">Edit Entry</h3>
+      <form id="edit-entry-form" class="form-grid">
+        <input id="edit-id" type="hidden" />
+        <div class="form-grid two-col">
+          <div class="field">
+            <label for="edit-category">Category</label>
+            <select id="edit-category">
+              <option value="dinner">Dinner Lasagna</option>
+              <option value="dessert">Dessert Lasagna</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="edit-dish-num">Table / Dish #</label>
+            <input id="edit-dish-num" type="number" min="1" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="edit-chef">Chef Name</label>
+          <input id="edit-chef" type="text" required />
+        </div>
+        <div class="field">
+          <label for="edit-lasagna">Lasagna Name</label>
+          <input id="edit-lasagna" type="text" required />
+        </div>
+        <div class="field">
+          <label for="edit-notes">Optional Tag / Allergy Note</label>
+          <input id="edit-notes" type="text" />
+        </div>
+        <div class="field">
+          <label for="edit-active">Visibility on Ballot</label>
+          <select id="edit-active">
+            <option value="true">Active (Visible to voters)</option>
+            <option value="false">Hidden (Removed from ballot)</option>
+          </select>
+        </div>
+        <div class="action-row" style="justify-content: flex-end; margin-top: 6px;">
+          <button type="button" id="cancel-edit-btn" class="btn btn-outline btn-sm">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="./config.js"></script>
+  <script src="./api.js"></script>
+  <script src="./admin.js"></script>
+</body>
+</html>

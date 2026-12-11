@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#132A1F" />
+  <title>Fa la la la lasagna! — Domico's Lodge Voting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">🎄 Annual Holiday Cook-Off</div>
+      <h1 id="event-title">Fa la la la lasagna!</h1>
+      <p id="event-subtitle" class="hero-sub">Domico's Lodge • Sunday, Dec 13 at 4:00 PM</p>
+      <div class="hero-meta-row">
+        <span id="pill-voting" class="meta-pill live-dot">Voting Open</span>
+        <span id="pill-reveal" class="meta-pill">🏆 Results After Voting • Final 8:00 PM</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="setup-needed-banner" class="notice-card closed hidden">
+      <strong>Almost ready!</strong> Connect your Google Sheet Web App URL in <code>fa-la-la-lasagna/config.js</code> to enable shared live voting across all guests' phones.
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Competition views">
+      <button id="tab-vote" class="tab-btn active" role="tab" aria-selected="true" type="button">
+        🗳️ Cast Vote
+      </button>
+      <button id="tab-results" class="tab-btn" role="tab" aria-selected="false" type="button">
+        <span id="tab-results-icon">🔒</span>
+        <span>Results</span>
+        <span id="tab-results-badge" class="tab-badge">VOTE</span>
+      </button>
+    </nav>
+
+    <!-- VOTE VIEW -->
+    <section id="view-vote">
+      <div id="ballot-confirmed" class="notice-card voted hidden"></div>
+      <div id="voting-closed-banner" class="notice-card closed hidden">
+        <strong>Voting is now closed!</strong> Thank you to everyone who tasted and voted at Domico's Lodge. Tap <strong>Results</strong> above to see the standings.
+      </div>
+
+      <!-- Dinner Lasagnas -->
+      <div id="dinner-section" class="section-head">
+        <div class="section-title-wrap">
+          <div class="section-icon dinner" aria-hidden="true">🍝</div>
+          <div>
+            <h2>Dinner Lasagnas</h2>
+            <p class="section-hint">Pick 1 favorite savory lasagna</p>
+          </div>
+        </div>
+        <span id="dinner-count" class="section-count">0 entries</span>
+      </div>
+      <div id="dinner-list" class="entries-list" role="radiogroup" aria-label="Dinner Lasagnas">
+        <div class="empty-state">Loading lasagnas…</div>
+      </div>
+
+      <!-- Dessert Lasagnas -->
+      <div id="dessert-section" class="section-head">
+        <div class="section-title-wrap">
+          <div class="section-icon dessert" aria-hidden="true">🍰</div>
+          <div>
+            <h2>Dessert Lasagnas</h2>
+            <p class="section-hint">Pick 1 favorite sweet lasagna</p>
+          </div>
+        </div>
+        <span id="dessert-count" class="section-count">0 entries</span>
+      </div>
+      <div id="dessert-list" class="entries-list" role="radiogroup" aria-label="Dessert Lasagnas">
+        <div class="empty-state">Loading dessert lasagnas…</div>
+      </div>
+    </section>
+
+    <!-- RESULTS VIEW -->
+    <section id="view-results" class="hidden">
+      <div id="results-locked" class="locked-card hidden">
+        <div class="locked-icon">🔒🗳️</div>
+        <h2 id="locked-heading">Vote to Unlock Live Results</h2>
+        <p id="locked-copy">Cast your ballot for 1 Dinner Lasagna and 1 Dessert Lasagna to see live standings right away — or check back at 8:00 PM for final winners!</p>
+        <div id="locked-vote-cta-wrap" style="margin-bottom: 18px;">
+          <button id="go-vote-btn" type="button" class="btn btn-gold" style="width: 100%; max-width: 280px;">
+            🗳️ Cast Your Vote Now
+          </button>
+        </div>
+        <div style="font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,253,249,0.72); margin-bottom: 8px; font-weight: 700;">
+          Final Results Countdown (8:00 PM)
+        </div>
+        <div class="countdown-grid" aria-label="Countdown to 8 PM results">
+          <div class="cd-box">
+            <div id="cd-days" class="cd-val">--</div>
+            <div class="cd-label">Days</div>
+          </div>
+          <div class="cd-box">
+            <div id="cd-hours" class="cd-val">--</div>
+            <div class="cd-label">Hours</div>
+          </div>
+          <div class="cd-box">
+            <div id="cd-mins" class="cd-val">--</div>
+            <div class="cd-label">Mins</div>
+          </div>
+          <div class="cd-box">
+            <div id="cd-secs" class="cd-val">--</div>
+            <div class="cd-label">Secs</div>
+          </div>
+        </div>
+        <div id="locked-ballots-pill" class="locked-foot">0 ballots cast so far</div>
+      </div>
+
+      <div id="results-unlocked" class="hidden"></div>
+    </section>
+
+    <footer class="page-footer">
+      <div>Domico's Lodge • Fa la la la lasagna!</div>
+      <div style="margin-top: 6px;">
+        <a href="./admin.html">Host Admin Login</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Sticky Bottom Ballot Bar -->
+  <div id="sticky-bar" class="sticky-bar hidden">
+    <div class="sticky-bar-inner">
+      <div class="sticky-picks">
+        <div id="sticky-dinner" class="sticky-pick-line">
+          <span class="dot-need">○</span> Dinner: <strong>Pick 1</strong>
+        </div>
+        <div id="sticky-dessert" class="sticky-pick-line">
+          <span class="dot-need">○</span> Dessert: <strong>Pick 1</strong>
+        </div>
+      </div>
+      <button id="submit-vote-btn" class="btn btn-primary" type="button">
+        Cast Vote
+      </button>
+    </div>
+  </div>
+
+  <script src="./config.js"></script>
+  <script src="./api.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

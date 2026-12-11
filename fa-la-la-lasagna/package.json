@@ -1,0 +1,17 @@
+{
+  "name": "fa-la-la-lasagna",
+  "version": "1.0.0",
+  "description": "Mobile-friendly voting web app for the Fa la la la lasagna! competition at Domico's Lodge",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "qrcode": "^1.5.4"
+  }
+}

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Print Voting Sign — Fa la la la lasagna!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #FAF5EC;
+      color: #1F1A17;
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .no-print {
+      margin-bottom: 18px;
+      display: flex;
+      gap: 10px;
+    }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      font-family: inherit;
+    }
+    .btn-primary { background: #1B3B2B; color: #FFFDF9; }
+    .btn-outline { background: #FFF; color: #1F1A17; border: 1.5px solid #D9CEBF; }
+    .poster {
+      width: 100%;
+      max-width: 620px;
+      background: #FFFDF9;
+      border: 6px double #D4A03C;
+      border-radius: 24px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(19, 42, 31, 0.12);
+    }
+    .badge {
+      display: inline-block;
+      background: #1B3B2B;
+      color: #FCE9BD;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 46px;
+      line-height: 1.05;
+      color: #132A1F;
+      margin: 0 0 8px;
+    }
+    .sub {
+      font-size: 17px;
+      font-weight: 700;
+      color: #B8292F;
+      margin: 0 0 22px;
+    }
+    .qr-box {
+      display: inline-block;
+      padding: 14px;
+      background: #FFFDF9;
+      border: 3px solid #1B3B2B;
+      border-radius: 20px;
+      margin-bottom: 18px;
+    }
+    .qr-box img {
+      display: block;
+      width: 260px;
+      height: 260px;
+    }
+    .cta {
+      font-size: 20px;
+      font-weight: 800;
+      color: #132A1F;
+      margin: 0 0 6px;
+    }
+    .instructions {
+      font-size: 15px;
+      color: #5C524B;
+      margin: 0 auto 16px;
+      max-width: 440px;
+      line-height: 1.5;
+    }
+    .url-pill {
+      display: inline-block;
+      background: #F4EDE1;
+      border: 1px solid #E2D6C3;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #1B3B2B;
+      word-break: break-all;
+    }
+    @media print {
+      body { background: #FFF; padding: 0; }
+      .no-print { display: none; }
+      .poster { box-shadow: none; max-width: none; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="no-print">
+    <button class="btn btn-primary" onclick="window.print()">🖨️ Print Sign</button>
+    <a class="btn btn-outline" href="./admin.html">← Back to Admin</a>
+  </div>
+
+  <div class="poster">
+    <div class="badge">🎄 Domico's Lodge • Sunday, Dec 13</div>
+    <h1>Fa la la la lasagna!</h1>
+    <p class="sub">Scan to Vote for Your Favorites</p>
+    <div class="qr-box">
+      <img id="qr-img" alt="QR code to vote" />
+    </div>
+    <p class="cta">Pick 1 Dinner + 1 Dessert Lasagna</p>
+    <p class="instructions">
+      Point your phone camera at the code above to cast your ballot.<br />
+      See <strong>live results</strong> right after you vote — final winners lock in at <strong>8:00 PM</strong>!
+    </p>
+    <div id="vote-url" class="url-pill"></div>
+  </div>
+
+  <script src="./config.js"></script>
+  <script src="./api.js"></script>
+  <script>
+    const voteUrl = window.LasagnaAPI.getVotingBaseUrl();
+    document.getElementById('vote-url').textContent = voteUrl;
+    document.getElementById('qr-img').src = window.LasagnaAPI.getQrImageUrl(voteUrl);
+  </script>
+</body>
+</html>
