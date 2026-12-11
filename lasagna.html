@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Dad Grills - Over-the-Top Smoked Competition Lasagna</title>
-  <meta name="description" content="Over-the-Top (OTT) Smoked Competition Lasagna with real wood smoke, slow-simmered bolognese, whipped roasted-garlic ricotta, three-cheese blend, and full Saturday–Sunday 4pm cook schedule.">
+  <meta name="description" content="Over-the-Top (OTT) Smoked Competition Lasagna with real wood smoke, slow-simmered bolognese, whipped roasted-garlic ricotta, three-cheese blend, and full Friday–Sunday 4pm cook schedule.">
   <link rel="icon" type="image/png" href="dad_grills_emblem.png">
   <link rel="apple-touch-icon" href="dad_grills_emblem.png">
 
@@ -199,6 +199,13 @@
       max-width: 720px;
       margin: 0 auto;
       padding: 0 14px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        max-width: 820px;
+        padding: 0 24px;
+      }
     }
 
     /* Hero Media Section */
@@ -656,60 +663,69 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Target Serve Time Adjuster Bar */
-    .serve-time-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      background: var(--bg-surface-elevated);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 10px 12px;
+    /* Weekend At-a-Glance Strip */
+    .weekend-glance {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
       margin: 10px 0 14px;
     }
 
-    .serve-time-label {
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: #fed7aa;
+    @media (max-width: 360px) {
+      .weekend-glance {
+        grid-template-columns: 1fr;
+      }
     }
 
-    .serve-time-controls {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-wrap: wrap;
-    }
-
-    .time-preset-btn {
-      background: var(--bg-surface);
+    .glance-card {
+      background: var(--bg-surface-elevated);
       border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
-      border-radius: var(--radius-sm);
-      padding: 5px 9px;
-      font-size: 0.74rem;
-      font-weight: 800;
+      border-top: 3px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 9px 10px;
+      text-align: left;
       cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .time-preset-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-
-    .custom-time-input {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      color: #fff;
-      border-radius: var(--radius-sm);
-      padding: 4px 7px;
-      font-size: 0.75rem;
-      font-weight: 700;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
       font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .glance-card:hover {
+      background: var(--bg-surface-hover);
+      transform: translateY(-1px);
+    }
+
+    .glance-card.friday { border-top-color: var(--amber-gold); }
+    .glance-card.saturday { border-top-color: var(--primary); }
+    .glance-card.sunday { border-top-color: var(--ember-red); }
+
+    .glance-day {
+      font-size: 0.65rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+    }
+
+    .glance-card.friday .glance-day { color: #fde68a; }
+    .glance-card.saturday .glance-day { color: #fdba74; }
+    .glance-card.sunday .glance-day { color: #fca5a5; }
+
+    .glance-time {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .glance-desc {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.3;
     }
 
     /* Timeline Day Headers & Cards */
@@ -717,11 +733,24 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin: 14px 0 9px;
-      padding: 7px 11px;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 16px 0 9px;
+      padding: 8px 12px;
       border-radius: var(--radius-sm);
       background: rgba(249, 115, 22, 0.1);
       border: 1px solid rgba(249, 115, 22, 0.25);
+      scroll-margin-top: 76px;
+    }
+
+    .day-divider.friday {
+      background: rgba(245, 158, 11, 0.11);
+      border-color: rgba(245, 158, 11, 0.3);
+    }
+
+    .day-divider.saturday {
+      background: rgba(249, 115, 22, 0.11);
+      border-color: rgba(249, 115, 22, 0.3);
     }
 
     .day-divider.sunday {
@@ -741,6 +770,11 @@
       font-size: 0.7rem;
       font-weight: 800;
       color: #fdba74;
+      white-space: nowrap;
+    }
+
+    .day-divider.friday .day-divider-tag {
+      color: #fde68a;
     }
 
     .day-divider.sunday .day-divider-tag {
@@ -755,15 +789,67 @@
     }
 
     .timeline-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 11px;
-      padding: 11px 12px;
+      display: grid;
+      grid-template-columns: 22px minmax(0, 1fr);
+      column-gap: 11px;
+      row-gap: 5px;
+      align-items: start;
+      padding: 12px 13px;
       border-radius: var(--radius-md);
       background: rgba(255, 255, 255, 0.025);
-      border: 1px solid rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.055);
       cursor: pointer;
       transition: all 0.15s ease;
+    }
+
+    .timeline-item .ing-checkbox {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+      margin-top: 2px;
+    }
+
+    .tl-time-col {
+      grid-column: 2;
+      grid-row: 1;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .tl-body {
+      grid-column: 2;
+      grid-row: 2;
+      min-width: 0;
+    }
+
+    @media (min-width: 580px) {
+      .timeline-item {
+        grid-template-columns: 22px 146px minmax(0, 1fr);
+        column-gap: 13px;
+        row-gap: 0;
+        padding: 13px 15px;
+      }
+
+      .timeline-item .ing-checkbox {
+        grid-row: 1;
+        margin-top: 3px;
+      }
+
+      .tl-time-col {
+        grid-column: 2;
+        grid-row: 1;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
+      }
+
+      .tl-body {
+        grid-column: 3;
+        grid-row: 1;
+      }
     }
 
     .timeline-item:hover {
@@ -780,6 +866,17 @@
       border-left: 3px solid var(--amber-gold);
     }
 
+    .timeline-item.life-event {
+      background: rgba(148, 163, 184, 0.06);
+      border: 1px dashed rgba(148, 163, 184, 0.28);
+    }
+
+    .timeline-item.life-event .tl-time-badge {
+      color: #cbd5e1;
+      background: rgba(148, 163, 184, 0.14);
+      border-color: rgba(148, 163, 184, 0.32);
+    }
+
     .timeline-item.checked {
       opacity: 0.52;
       background: rgba(16, 185, 129, 0.04);
@@ -792,24 +889,28 @@
       color: var(--text-dim);
     }
 
-    .tl-time-col {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      min-width: 78px;
-      flex-shrink: 0;
-    }
-
     .tl-time-badge {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 900;
       color: #fdba74;
       background: rgba(249, 115, 22, 0.14);
       border: 1px solid rgba(249, 115, 22, 0.3);
-      padding: 2px 7px;
+      padding: 3px 8px;
       border-radius: 6px;
       white-space: nowrap;
+    }
+
+    .tl-time-badge.fri-badge {
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.15);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .tl-time-badge.sun-badge {
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.15);
+      border-color: rgba(239, 68, 68, 0.35);
     }
 
     .timeline-item.highlight-turnin .tl-time-badge {
@@ -819,30 +920,59 @@
     }
 
     .tl-duration {
-      font-size: 0.66rem;
+      font-size: 0.68rem;
       color: var(--text-dim);
       font-weight: 700;
-      margin-top: 3px;
       padding-left: 2px;
     }
 
-    .tl-body {
-      flex: 1;
-      min-width: 0;
+    .tl-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 3px;
     }
 
     .tl-title {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 800;
       color: #fff;
-      line-height: 1.3;
-      margin-bottom: 2px;
+      line-height: 1.32;
+    }
+
+    .tl-step-jump {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: rgba(249, 115, 22, 0.12);
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      color: #fed7aa;
+      font-size: 0.69rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    .tl-step-jump:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
     }
 
     .tl-desc {
-      font-size: 0.8rem;
+      font-size: 0.84rem;
       color: var(--text-muted);
-      line-height: 1.42;
+      line-height: 1.46;
+    }
+
+    .tl-desc strong {
+      color: #f5f5f4;
     }
 
     .inline-timer-btn {
@@ -1166,6 +1296,62 @@
       padding: 13px 14px;
       transition: all 0.2s ease;
       cursor: pointer;
+      scroll-margin-top: 76px;
+    }
+
+    @media (min-width: 768px) {
+      .step-card {
+        padding: 15px 18px;
+      }
+    }
+
+    .step-card.jump-highlight {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.35);
+    }
+
+    .step-schedule-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 7px;
+    }
+
+    .step-schedule-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      padding: 3px 9px;
+      border-radius: var(--radius-full);
+      white-space: nowrap;
+    }
+
+    .step-schedule-tag.day-sat {
+      background: rgba(249, 115, 22, 0.15);
+      border: 1px solid rgba(249, 115, 22, 0.38);
+      color: #fdba74;
+    }
+
+    .step-schedule-tag.day-sun {
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    .step-schedule-sub {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      white-space: nowrap;
     }
 
     .step-card:hover {
@@ -1670,7 +1856,7 @@
     }
 
     @media print {
-      .top-nav, .action-bar, .master-toggle-wrap, .serve-time-bar, .scaler-bar, .inline-timer-btn, .ig-promo-card, .timer-overlay, .toast {
+      .top-nav, .action-bar, .master-toggle-wrap, .weekend-glance, .tl-step-jump, .scaler-bar, .inline-timer-btn, .ig-promo-card, .timer-overlay, .toast {
         display: none !important;
       }
       body {
@@ -1731,11 +1917,11 @@
         <!-- Competition Turn-In Countdown Banner -->
         <div class="turnin-banner">
           <div class="turnin-top">
-            <span class="turnin-heading">🎯 Target Turn-In: <span id="hero-serve-label">Sunday, Dec 13 • 4:00 PM</span></span>
+            <span class="turnin-heading"><span aria-hidden="true">🏆</span><span>Competition: <span id="hero-serve-label">Sunday, Dec 13 • 4:00 PM (Kingsport)</span></span></span>
             <span class="countdown-pill" id="live-countdown">Calculating…</span>
           </div>
           <div class="turnin-sub">
-            <strong>Start Prep Tomorrow (Sat, Dec 12):</strong> Roast garlic, strain ricotta, shred block cheeses &amp; dice soffritto. On Sunday, fire the pit at <strong id="hero-ignite-time">10:00 AM</strong> so your lasagna hits the mandatory 30-min rest at <strong id="hero-rest-time">3:30 PM</strong>.
+            <strong>Fri Night (7:00 PM):</strong> Prep garlic, ricotta &amp; cheeses &bull; <strong>Sat (11:00 AM):</strong> Smoke OTT bolognese &amp; assemble (Steps 1–10, hold top cheese) &bull; <strong>Sun (1:15 PM):</strong> Temper, top &amp; bake after church (Steps 11–13), leave at <strong>3:30 PM</strong>.
           </div>
         </div>
 
@@ -1804,230 +1990,242 @@
     </div>
 
     <!-- =================================================================== -->
-    <!-- SECTION 1: WEEKEND COMPETITION TIMELINE (SAT PREP -> SUN 4PM SERVE) -->
+    <!-- SECTION 1: WEEKEND COMPETITION TIMELINE (FRI PREP -> SUN 4PM COMP)  -->
     <!-- =================================================================== -->
     <details class="recipe-accordion" id="sec-schedule" open>
       <summary class="accordion-header">
         <div class="header-left">
           <div class="header-icon-badge red-accent">📅</div>
           <div class="header-title-wrap">
-            <h2 class="accordion-title">Competition Gameplan &amp; Schedule</h2>
-            <span class="accordion-subtitle" id="schedule-subtitle">Starts tomorrow (Sat) → Sunday 4:00 PM turn-in</span>
+            <h2 class="accordion-title">Competition Schedule &amp; Timeline</h2>
+            <span class="accordion-subtitle" id="schedule-subtitle">Fri night prep → Sat smoke &amp; assembly → Sun 4:00 PM Kingsport competition</span>
           </div>
         </div>
         <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
       </summary>
 
       <div class="accordion-content">
-        <!-- Target Serve Time Adjuster -->
-        <div class="serve-time-bar">
-          <span class="serve-time-label">🎯 Sunday Turn-In Time:</span>
-          <div class="serve-time-controls">
-            <button type="button" class="time-preset-btn" data-mins="900" onclick="setServeMinutes(900)">3:00 PM</button>
-            <button type="button" class="time-preset-btn active" data-mins="960" onclick="setServeMinutes(960)">4:00 PM</button>
-            <button type="button" class="time-preset-btn" data-mins="1020" onclick="setServeMinutes(1020)">5:00 PM</button>
-            <input type="time" id="custom-serve-time" class="custom-time-input" value="16:00" aria-label="Custom Sunday turn-in time" onchange="onCustomTimeChange(this.value)">
-          </div>
+        <!-- Weekend At-a-Glance Jump Strip -->
+        <div class="weekend-glance">
+          <button type="button" class="glance-card friday" onclick="jumpToAnchor('day-fri')">
+            <span class="glance-day">Fri Night</span>
+            <span class="glance-time">7:00 PM</span>
+            <span class="glance-desc">Garlic, ricotta &amp; cheeses</span>
+          </button>
+          <button type="button" class="glance-card saturday" onclick="jumpToAnchor('day-sat')">
+            <span class="glance-day">Saturday</span>
+            <span class="glance-time">11:00 AM</span>
+            <span class="glance-desc">Steps 1–10 • Smoke &amp; assemble</span>
+          </button>
+          <button type="button" class="glance-card sunday" onclick="jumpToAnchor('day-sun')">
+            <span class="glance-day">Sunday</span>
+            <span class="glance-time">1:15 PM</span>
+            <span class="glance-desc">Steps 11–13 • Leave 3:30</span>
+          </button>
         </div>
 
-        <!-- DAY 1: SATURDAY PREP -->
-        <div class="day-divider">
-          <span class="day-divider-title">Day 1 • Tomorrow (Saturday, Dec 12)</span>
-          <span class="day-divider-tag">Shop &amp; Prep Ahead</span>
+        <!-- FRIDAY NIGHT: PREP -->
+        <div class="day-divider friday" id="day-fri">
+          <span class="day-divider-title">Friday Night • Dec 11 (Prep)</span>
+          <span class="day-divider-tag">7:00 PM</span>
         </div>
 
         <ul class="timeline-list">
-          <li class="timeline-item" data-check-id="tl-sat-1" onclick="toggleCheckItem(this)">
+          <li class="timeline-item" data-check-id="sched-fri-1" onclick="toggleCheckItem(this)">
             <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
             <div class="tl-time-col">
-              <span class="tl-time-badge">SAT AM</span>
-              <span class="tl-duration">Shopping</span>
+              <span class="tl-time-badge fri-badge">7:00 PM</span>
+              <span class="tl-duration">Prep Night</span>
             </div>
             <div class="tl-body">
-              <div class="tl-title">Grocery Run &amp; Pit Supplies</div>
-              <div class="tl-desc">Pick up chuck, Italian sausage, pancetta, San Marzano tomatoes, dry red wine, <strong>block</strong> low-moisture mozzarella &amp; aged provolone (no bagged pre-shredded!), whole-milk ricotta, bronze-die no-boil or fresh lasagna sheets, and cherry or hickory wood chunks.</div>
-            </div>
-          </li>
-
-          <li class="timeline-item" data-check-id="tl-sat-2" onclick="toggleCheckItem(this)">
-            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
-            <div class="tl-time-col">
-              <span class="tl-time-badge">SAT PM</span>
-              <span class="tl-duration">45 mins</span>
-            </div>
-            <div class="tl-body">
-              <div class="tl-title">Roast 1 Whole Head of Garlic</div>
-              <div class="tl-desc">Slice the top off 1 whole head of garlic, drizzle with olive oil, wrap tightly in foil, and roast at 400°F for 40–45 minutes until caramelized and soft. Cool, squeeze into a smooth paste, and refrigerate (or stage 2 tsp garlic confit).</div>
-            </div>
-          </li>
-
-          <li class="timeline-item" data-check-id="tl-sat-3" onclick="toggleCheckItem(this)">
-            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
-            <div class="tl-time-col">
-              <span class="tl-time-badge">SAT PM</span>
-              <span class="tl-duration">30m+ / O/N</span>
-            </div>
-            <div class="tl-body">
-              <div class="tl-title">Strain the Whole-Milk Ricotta</div>
-              <div class="tl-desc">Line a fine-mesh sieve with cheesecloth over a bowl, add 24 oz (3 cups) whole-milk ricotta, cover, and chill overnight (or minimum 30 min Sunday) to eliminate excess whey and prevent watery layers.</div>
-            </div>
-          </li>
-
-          <li class="timeline-item" data-check-id="tl-sat-4" onclick="toggleCheckItem(this)">
-            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
-            <div class="tl-time-col">
-              <span class="tl-time-badge">SAT PM</span>
-              <span class="tl-duration">25 mins</span>
-            </div>
-            <div class="tl-body">
-              <div class="tl-title">Freshly Shred Cheeses &amp; Brunoise Soffritto</div>
-              <div class="tl-desc">Shred 16 oz mozzarella &amp; 4 oz provolone, grate 1¾ cups total Parmigiano-Reggiano (portioned: ½ c meatball, ¾ c ricotta, ½ c top crust), finely dice onion/carrots/celery (brunoise), and mince pancetta. Store airtight in fridge.</div>
-            </div>
-          </li>
-
-          <li class="timeline-item" data-check-id="tl-sat-5" onclick="toggleCheckItem(this)">
-            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
-            <div class="tl-time-col">
-              <span class="tl-time-badge">SAT EVE</span>
-              <span class="tl-duration">10 mins</span>
-            </div>
-            <div class="tl-body">
-              <div class="tl-title">Dry-Fit Your OTT Smoker Rig</div>
-              <div class="tl-desc">Test your sturdy wire cooling rack across the rim of your uncovered 5–6 qt Dutch oven (or deep foil roasting pan) on the smoker grate. Verify fuel, cherry/hickory chunks, heavy-duty foil, nonstick spray, and thermometer probe batteries.</div>
+              <div class="tl-title-row">
+                <div class="tl-title">Night-Before Prep</div>
+              </div>
+              <div class="tl-desc">Roast the garlic for the ricotta, strain the ricotta overnight, shred the mozzarella and provolone.</div>
             </div>
           </li>
         </ul>
 
-        <!-- DAY 2: SUNDAY COOK DAY -->
-        <div class="day-divider sunday">
-          <span class="day-divider-title">Day 2 • Sunday, Dec 13 (Competition Cook)</span>
-          <span class="day-divider-tag">Reverse-Timed to Turn-In</span>
+        <!-- SATURDAY: SMOKE + ASSEMBLY DAY -->
+        <div class="day-divider saturday" id="day-sat">
+          <span class="day-divider-title">Saturday • Dec 12 (Smoke + Assembly Day)</span>
+          <span class="day-divider-tag">Steps 1–10</span>
         </div>
 
         <ul class="timeline-list">
-          <li class="timeline-item" data-check-id="tl-sun-1" onclick="toggleCheckItem(this)">
+          <li class="timeline-item" data-check-id="sched-sat-1" onclick="toggleCheckItem(this)">
             <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
             <div class="tl-time-col">
-              <span class="tl-time-badge" data-offset="-360">10:00 AM</span>
-              <span class="tl-duration">35 min warmup</span>
+              <span class="tl-time-badge">11:00 AM</span>
+              <span class="tl-duration">Steps 1–5</span>
             </div>
             <div class="tl-body">
-              <div class="tl-title">Light Smoker &amp; Dial In 250°F (121°C) Indirect</div>
-              <div class="tl-desc">Ignite smoker for clean thin blue smoke at 250°F using cherry (sweet smoke, mahogany bark) or hickory (bold pitmaster punch) wood chunks.</div>
+              <div class="tl-title-row">
+                <div class="tl-title">Prep, Sauce Base &amp; OTT Setup</div>
+                <button type="button" class="tl-step-jump" onclick="event.stopPropagation(); jumpToStep('step-1');">Steps 1–5 ↓</button>
+              </div>
+              <div class="tl-desc">Smoker to 250°F indirect, form the meatball, soffritto, sauce base, assemble the over-the-top rig.</div>
             </div>
           </li>
 
-          <li class="timeline-item" data-check-id="tl-sun-2" onclick="toggleCheckItem(this)">
+          <li class="timeline-item highlight-critical" data-check-id="sched-sat-2" onclick="toggleCheckItem(this)">
             <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
             <div class="tl-time-col">
-              <span class="tl-time-badge" data-offset="-325">10:35 AM</span>
-              <span class="tl-duration">45 mins</span>
+              <span class="tl-time-badge">11:30 AM – 1:45 PM</span>
+              <span class="tl-duration">Step 6 • 2–2.5 hrs</span>
             </div>
             <div class="tl-body">
-              <div class="tl-title">Phase 1: Form Giant Meatball &amp; Build Bolognese Base</div>
-              <div class="tl-desc">Soak panko in 1/3 c milk (5m), gently form 6–7" flattened meatball &amp; refrigerate. Sauté soffritto in butter (8–10m), brick-red tomato paste &amp; garlic (2m), reduce red wine by half (3–4m), add San Marzano tomatoes, broth, bay leaves &amp; red pepper flakes; bring to simmer.</div>
+              <div class="tl-title-row">
+                <div class="tl-title">Over-the-Top Smoke</div>
+                <button type="button" class="tl-step-jump" onclick="event.stopPropagation(); jumpToStep('step-6');">Step 6 ↓</button>
+              </div>
+              <div class="tl-desc">Smoke 2 to 2.5 hours to <strong>155°F internal</strong>.</div>
+              <button type="button" class="inline-timer-btn" onclick="event.stopPropagation(); openTimer('ott');">⏱️ 2.5h OTT Smoke</button>
             </div>
           </li>
 
-          <li class="timeline-item highlight-critical" data-check-id="tl-sun-3" onclick="toggleCheckItem(this)">
+          <li class="timeline-item" data-check-id="sched-sat-3" onclick="toggleCheckItem(this)">
             <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
             <div class="tl-time-col">
-              <span class="tl-time-badge" data-offset="-280">11:20 AM</span>
-              <span class="tl-duration">2–2.5 hrs</span>
+              <span class="tl-time-badge">1:00 PM</span>
+              <span class="tl-duration">Mid-Smoke</span>
             </div>
             <div class="tl-body">
-              <div class="tl-title">Phase 2: Assemble OTT Rig &amp; Smoke at 250°F → 155°F</div>
-              <div class="tl-desc">Dutch oven uncovered on grate, wire rack on rim, giant meatball centered above the sauce. Insert probe and smoke until <strong>155°F (68°C) internal</strong> with dark smoky bark.</div>
-              <button type="button" class="inline-timer-btn" onclick="event.stopPropagation(); openTimer('ott');">⏱️ Start 2.5h OTT Timer</button>
+              <div class="tl-title-row">
+                <div class="tl-title">Sauce Checkpoint</div>
+                <button type="button" class="tl-step-jump" onclick="event.stopPropagation(); jumpToStep('step-6');">Step 6 ↓</button>
+              </div>
+              <div class="tl-desc">Stir in <strong>1/2 cup water or broth</strong> if too thick.</div>
+              <button type="button" class="inline-timer-btn" onclick="event.stopPropagation(); openTimer('check');">⏱️ 1.5h Sauce Check</button>
             </div>
           </li>
 
-          <li class="timeline-item" data-check-id="tl-sun-4" onclick="toggleCheckItem(this)">
+          <li class="timeline-item" data-check-id="sched-sat-4" onclick="toggleCheckItem(this)">
             <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
             <div class="tl-time-col">
-              <span class="tl-time-badge" data-offset="-190">12:50 PM</span>
-              <span class="tl-duration">1.5-hr mark</span>
+              <span class="tl-time-badge">1:45 PM</span>
+              <span class="tl-duration">Steps 7–9</span>
             </div>
             <div class="tl-body">
-              <div class="tl-title">Sauce Thickness Check &amp; Ricotta Strain Check</div>
-              <div class="tl-desc">Peek at the Dutch oven at the 1.5-hour mark—if sauce looks too thick, stir in <strong>1/2 cup water or beef broth</strong>. If you didn't strain ricotta Saturday, start its 30-min cheesecloth strain now!</div>
-              <button type="button" class="inline-timer-btn" onclick="event.stopPropagation(); openTimer('check');">⏱️ 1.5h Check Timer</button>
+              <div class="tl-title-row">
+                <div class="tl-title">Finish Bolognese, Ricotta &amp; Cheeses</div>
+                <button type="button" class="tl-step-jump" onclick="event.stopPropagation(); jumpToStep('step-7');">Steps 7–9 ↓</button>
+              </div>
+              <div class="tl-desc">Crumble the meatball into the sauce, add milk, simmer 15 minutes; whip the ricotta; toss the cheeses. <strong>Let the bolognese cool.</strong></div>
+              <button type="button" class="inline-timer-btn" onclick="event.stopPropagation(); openTimer('simmer');">⏱️ 15m Simmer</button>
             </div>
           </li>
 
-          <li class="timeline-item" data-check-id="tl-sun-5" onclick="toggleCheckItem(this)">
+          <li class="timeline-item highlight-critical" data-check-id="sched-sat-5" onclick="toggleCheckItem(this)">
             <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
             <div class="tl-time-col">
-              <span class="tl-time-badge" data-offset="-130">1:50 PM</span>
-              <span class="tl-duration">20 mins</span>
+              <span class="tl-time-badge">2:45 PM</span>
+              <span class="tl-duration">Step 10 • Overnight</span>
             </div>
             <div class="tl-body">
-              <div class="tl-title">Crumble Meatball &amp; 15-Min Velvety Milk Simmer</div>
-              <div class="tl-desc">Pull at 155°F internal. Chop/crumble into fine rustic bolognese pieces (keep smoky bark!), fold into sauce, discard bay leaves, stir in <strong>1 cup whole milk</strong>, and simmer uncovered 15 minutes. Taste &amp; season.</div>
-              <button type="button" class="inline-timer-btn" onclick="event.stopPropagation(); openTimer('simmer');">⏱️ Start 15m Simmer</button>
+              <div class="tl-title-row">
+                <div class="tl-title">Build Layers &amp; Refrigerate Overnight</div>
+                <button type="button" class="tl-step-jump" onclick="event.stopPropagation(); jumpToStep('step-10');">Step 10 ↓</button>
+              </div>
+              <div class="tl-desc">Build the layers with the cooled bolognese, but <strong>hold back the top cheese</strong> (Parmigiano + final 1/3 mozzarella mix). Cover tight and refrigerate overnight.</div>
+            </div>
+          </li>
+        </ul>
+
+        <!-- SUNDAY: COMPETITION DAY -->
+        <div class="day-divider sunday" id="day-sun">
+          <span class="day-divider-title">Sunday • Dec 13 (Competition Day)</span>
+          <span class="day-divider-tag">Steps 11–13 • 4:00 PM</span>
+        </div>
+
+        <ul class="timeline-list">
+          <li class="timeline-item life-event" data-check-id="sched-sun-1" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="tl-time-col">
+              <span class="tl-time-badge">Morning</span>
+              <span class="tl-duration">9:45 &amp; 10:45 AM</span>
+            </div>
+            <div class="tl-body">
+              <div class="tl-title-row">
+                <div class="tl-title">⛪ Church</div>
+              </div>
+              <div class="tl-desc">Confirmation meet-and-greet <strong>9:45 AM</strong>, ushering the <strong>10:45 AM</strong> service.</div>
             </div>
           </li>
 
-          <li class="timeline-item" data-check-id="tl-sun-6" onclick="toggleCheckItem(this)">
+          <li class="timeline-item" data-check-id="sched-sun-2" onclick="toggleCheckItem(this)">
             <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
             <div class="tl-time-col">
-              <span class="tl-time-badge" data-offset="-110">2:10 PM</span>
-              <span class="tl-duration">25 mins</span>
+              <span class="tl-time-badge sun-badge">1:15 PM</span>
+              <span class="tl-duration">Temper • 375°F</span>
             </div>
             <div class="tl-body">
-              <div class="tl-title">Phase 3: Preheat 375°F, Whip Ricotta &amp; Build Layers</div>
-              <div class="tl-desc">Preheat oven or ramp smoker to <strong>375°F (190°C)</strong>. Do your <strong>Acidity Check</strong> (1 tsp balsamic/red wine vinegar if needed). Whip ricotta mix, toss mozz/provolone, and assemble Base + Layers 1–3 in deep 9×13 pan.</div>
+              <div class="tl-title-row">
+                <div class="tl-title">Temper on Counter &amp; Preheat Oven</div>
+              </div>
+              <div class="tl-desc">Lasagna out of the fridge to temper on the counter; preheat to <strong>375°F</strong>.</div>
             </div>
           </li>
 
-          <li class="timeline-item" data-check-id="tl-sun-7" onclick="toggleCheckItem(this)">
+          <li class="timeline-item" data-check-id="sched-sun-3" onclick="toggleCheckItem(this)">
             <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
             <div class="tl-time-col">
-              <span class="tl-time-badge" data-offset="-85">2:35 PM</span>
-              <span class="tl-duration">35 mins</span>
+              <span class="tl-time-badge sun-badge">1:50 PM</span>
+              <span class="tl-duration">Step 11 • ~45m</span>
             </div>
             <div class="tl-body">
-              <div class="tl-title">Phase 4: Bake Covered at 375°F (190°C)</div>
-              <div class="tl-desc">Spray underside of heavy-duty foil with nonstick spray, tent tightly over pan, and bake 35 minutes until bubbling vigorously around the edges.</div>
-              <button type="button" class="inline-timer-btn" onclick="event.stopPropagation(); openTimer('covered');">⏱️ Start 35m Covered Bake</button>
+              <div class="tl-title-row">
+                <div class="tl-title">Add Top Cheese &amp; Bake Covered</div>
+                <button type="button" class="tl-step-jump" onclick="event.stopPropagation(); jumpToStep('step-11');">Step 11 ↓</button>
+              </div>
+              <div class="tl-desc">Add the reserved top cheese; bake covered <strong>~45 minutes</strong> (longer than usual since it's coming from cold).</div>
+              <button type="button" class="inline-timer-btn" onclick="event.stopPropagation(); openTimer('coveredCold');">⏱️ 45m Cold Bake</button>
             </div>
           </li>
 
-          <li class="timeline-item" data-check-id="tl-sun-8" onclick="toggleCheckItem(this)">
+          <li class="timeline-item" data-check-id="sched-sun-4" onclick="toggleCheckItem(this)">
             <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
             <div class="tl-time-col">
-              <span class="tl-time-badge" data-offset="-50">3:10 PM</span>
-              <span class="tl-duration">15–20 mins</span>
+              <span class="tl-time-badge sun-badge">2:40 PM</span>
+              <span class="tl-duration">Step 12 • 15–20m</span>
             </div>
             <div class="tl-body">
-              <div class="tl-title">Remove Foil &amp; Brown the Top Crust</div>
-              <div class="tl-desc">Bake uncovered 15–20 minutes until top cheese is golden brown with blistered spots. Optional: broil 1–2 minutes at the very end, watching closely.</div>
-              <button type="button" class="inline-timer-btn" onclick="event.stopPropagation(); openTimer('brown');">⏱️ Start 18m Brown Timer</button>
+              <div class="tl-title-row">
+                <div class="tl-title">Foil Off &amp; Bake Uncovered</div>
+                <button type="button" class="tl-step-jump" onclick="event.stopPropagation(); jumpToStep('step-12');">Step 12 ↓</button>
+              </div>
+              <div class="tl-desc">Foil off, bake uncovered <strong>15–20 minutes</strong>.</div>
+              <button type="button" class="inline-timer-btn" onclick="event.stopPropagation(); openTimer('brown');">⏱️ 18m Brown Top</button>
             </div>
           </li>
 
-          <li class="timeline-item highlight-critical" data-check-id="tl-sun-9" onclick="toggleCheckItem(this)">
+          <li class="timeline-item highlight-critical" data-check-id="sched-sun-5" onclick="toggleCheckItem(this)">
             <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
             <div class="tl-time-col">
-              <span class="tl-time-badge" data-offset="-30">3:30 PM</span>
-              <span class="tl-duration">30m Mandatory</span>
+              <span class="tl-time-badge sun-badge">~3:00 PM</span>
+              <span class="tl-duration">Step 13 • Rest</span>
             </div>
             <div class="tl-body">
-              <div class="tl-title">The Mandatory 30-Minute Rest (Do Not Cut Early!)</div>
-              <div class="tl-desc">Pull from heat and rest on counter for 30 full minutes so starches &amp; fats set into razor-sharp architectural competition layers.</div>
-              <button type="button" class="inline-timer-btn" onclick="event.stopPropagation(); openTimer('rest');">⏱️ Start 30m Rest Timer</button>
+              <div class="tl-title-row">
+                <div class="tl-title">Rest &amp; Transport Insulated</div>
+                <button type="button" class="tl-step-jump" onclick="event.stopPropagation(); jumpToStep('step-13');">Step 13 ↓</button>
+              </div>
+              <div class="tl-desc">Rest until departure, <strong>transport insulated</strong>.</div>
+              <button type="button" class="inline-timer-btn" onclick="event.stopPropagation(); openTimer('rest');">⏱️ 30m Rest</button>
             </div>
           </li>
 
-          <li class="timeline-item highlight-turnin" data-check-id="tl-sun-10" onclick="toggleCheckItem(this)">
+          <li class="timeline-item highlight-turnin" data-check-id="sched-sun-6" onclick="toggleCheckItem(this)">
             <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
             <div class="tl-time-col">
-              <span class="tl-time-badge" data-offset="0">4:00 PM</span>
-              <span class="tl-duration">🏆 TURN-IN</span>
+              <span class="tl-time-badge">3:30 PM</span>
+              <span class="tl-duration">🏆 4:00 PM Comp</span>
             </div>
             <div class="tl-body">
-              <div class="tl-title">Garnish, Slice &amp; Present Competition Squares!</div>
-              <div class="tl-desc">Garnish with fresh basil ribbons and flaky sea salt right before serving. Plate center-cut squares for uniform height (or crisp edge cuts for texture contrast).</div>
+              <div class="tl-title-row">
+                <div class="tl-title">Leave for the Competition</div>
+              </div>
+              <div class="tl-desc">Head out for the <strong>4:00 PM</strong> competition in <strong>Kingsport</strong> (~20 minutes away).</div>
             </div>
           </li>
         </ul>
@@ -2274,10 +2472,13 @@
         </div>
 
         <ol class="steps-list">
-          <li class="step-card" data-check-id="step-1" onclick="toggleStep(this)">
+          <li class="step-card" id="step-1" data-check-id="step-1" onclick="toggleStep(this)">
             <div class="step-top-row">
               <span class="step-badge"><span class="step-number">1</span><span>Configure the Smoker</span></span>
               <span class="step-status-indicator">Tap when done</span>
+            </div>
+            <div class="step-schedule-row">
+              <span class="step-schedule-tag day-sat">🔥 Saturday • 11:00 AM</span>
             </div>
             <h3 class="step-title">Set Smoker to 250°F (121°C) Indirect</h3>
             <p class="step-desc">
@@ -2288,10 +2489,13 @@
             </div>
           </li>
 
-          <li class="step-card" data-check-id="step-2" onclick="toggleStep(this)">
+          <li class="step-card" id="step-2" data-check-id="step-2" onclick="toggleStep(this)">
             <div class="step-top-row">
               <span class="step-badge"><span class="step-number">2</span><span>Form the Meatball</span></span>
               <span class="step-status-indicator">Tap when done</span>
+            </div>
+            <div class="step-schedule-row">
+              <span class="step-schedule-tag day-sat">🔥 Saturday • 11:00 AM</span>
             </div>
             <h3 class="step-title">Soak Panko &amp; Shape Giant 6–7" Loaf/Meatball</h3>
             <p class="step-desc">
@@ -2299,10 +2503,13 @@
             </p>
           </li>
 
-          <li class="step-card" data-check-id="step-3" onclick="toggleStep(this)">
+          <li class="step-card" id="step-3" data-check-id="step-3" onclick="toggleStep(this)">
             <div class="step-top-row">
               <span class="step-badge"><span class="step-number">3</span><span>Start the Soffritto</span></span>
               <span class="step-status-indicator">Tap when done</span>
+            </div>
+            <div class="step-schedule-row">
+              <span class="step-schedule-tag day-sat">🔥 Saturday • 11:00 AM</span>
             </div>
             <h3 class="step-title">Sauté Onion, Carrots &amp; Celery in Dutch Oven</h3>
             <p class="step-desc">
@@ -2310,10 +2517,13 @@
             </p>
           </li>
 
-          <li class="step-card" data-check-id="step-4" onclick="toggleStep(this)">
+          <li class="step-card" id="step-4" data-check-id="step-4" onclick="toggleStep(this)">
             <div class="step-top-row">
               <span class="step-badge"><span class="step-number">4</span><span>Deglaze &amp; Build Base</span></span>
               <span class="step-status-indicator">Tap when done</span>
+            </div>
+            <div class="step-schedule-row">
+              <span class="step-schedule-tag day-sat">🔥 Saturday • 11:00 AM</span>
             </div>
             <h3 class="step-title">Caramelize Paste, Reduce Wine &amp; Simmer Base</h3>
             <p class="step-desc">
@@ -2329,10 +2539,13 @@
         </div>
 
         <ol class="steps-list">
-          <li class="step-card" data-check-id="step-5" onclick="toggleStep(this)">
+          <li class="step-card" id="step-5" data-check-id="step-5" onclick="toggleStep(this)">
             <div class="step-top-row">
               <span class="step-badge"><span class="step-number">5</span><span>Assemble the OTT Rig</span></span>
               <span class="step-status-indicator">Tap when done</span>
+            </div>
+            <div class="step-schedule-row">
+              <span class="step-schedule-tag day-sat">🔥 Saturday • 11:00 AM</span>
             </div>
             <h3 class="step-title">Suspend Giant Meatball Directly Over the Sauce</h3>
             <p class="step-desc">
@@ -2340,10 +2553,14 @@
             </p>
           </li>
 
-          <li class="step-card" data-check-id="step-6" onclick="toggleStep(this)">
+          <li class="step-card" id="step-6" data-check-id="step-6" onclick="toggleStep(this)">
             <div class="step-top-row">
               <span class="step-badge"><span class="step-number">6</span><span>Smoke to 155°F Internal</span></span>
               <span class="step-status-indicator">Tap when done</span>
+            </div>
+            <div class="step-schedule-row">
+              <span class="step-schedule-tag day-sat">🔥 Saturday • 11:30 AM – 1:45 PM</span>
+              <span class="step-schedule-sub">1:00 PM sauce checkpoint</span>
             </div>
             <h3 class="step-title">Smoke at 250°F for 2 to 2.5 Hours</h3>
             <p class="step-desc">
@@ -2358,10 +2575,14 @@
             </div>
           </li>
 
-          <li class="step-card" data-check-id="step-7" onclick="toggleStep(this)">
+          <li class="step-card" id="step-7" data-check-id="step-7" onclick="toggleStep(this)">
             <div class="step-top-row">
               <span class="step-badge"><span class="step-number">7</span><span>Crumble &amp; Finish Bolognese</span></span>
               <span class="step-status-indicator">Tap when done</span>
+            </div>
+            <div class="step-schedule-row">
+              <span class="step-schedule-tag day-sat">🔥 Saturday • 1:45 PM</span>
+              <span class="step-schedule-sub">Let bolognese cool</span>
             </div>
             <h3 class="step-title">Chop Bark, Add Whole Milk &amp; Simmer 15 Minutes</h3>
             <p class="step-desc">
@@ -2381,10 +2602,13 @@
         </div>
 
         <ol class="steps-list">
-          <li class="step-card" data-check-id="step-8" onclick="toggleStep(this)">
+          <li class="step-card" id="step-8" data-check-id="step-8" onclick="toggleStep(this)">
             <div class="step-top-row">
               <span class="step-badge"><span class="step-number">8</span><span>Whip the Ricotta</span></span>
               <span class="step-status-indicator">Tap when done</span>
+            </div>
+            <div class="step-schedule-row">
+              <span class="step-schedule-tag day-sat">🔥 Saturday • 1:45 PM</span>
             </div>
             <h3 class="step-title">Whisk Strained Ricotta Until Smooth &amp; Airy</h3>
             <p class="step-desc">
@@ -2392,10 +2616,13 @@
             </p>
           </li>
 
-          <li class="step-card" data-check-id="step-9" onclick="toggleStep(this)">
+          <li class="step-card" id="step-9" data-check-id="step-9" onclick="toggleStep(this)">
             <div class="step-top-row">
               <span class="step-badge"><span class="step-number">9</span><span>Toss the Cheeses</span></span>
               <span class="step-status-indicator">Tap when done</span>
+            </div>
+            <div class="step-schedule-row">
+              <span class="step-schedule-tag day-sat">🔥 Saturday • 1:45 PM</span>
             </div>
             <h3 class="step-title">Combine Mozzarella &amp; Aged Provolone</h3>
             <p class="step-desc">
@@ -2403,10 +2630,14 @@
             </p>
           </li>
 
-          <li class="step-card" data-check-id="step-10" onclick="toggleStep(this)">
+          <li class="step-card" id="step-10" data-check-id="step-10" onclick="toggleStep(this)">
             <div class="step-top-row">
               <span class="step-badge"><span class="step-number">10</span><span>Build the Layers</span></span>
               <span class="step-status-indicator">Tap when done</span>
+            </div>
+            <div class="step-schedule-row">
+              <span class="step-schedule-tag day-sat">🔥 Saturday • 2:45 PM</span>
+              <span class="step-schedule-sub">Hold back top cheese • Chill overnight</span>
             </div>
             <h3 class="step-title">Assemble in a Deep 9×13-Inch Baking Dish</h3>
             <p class="step-desc">
@@ -2452,10 +2683,14 @@
         </div>
 
         <ol class="steps-list">
-          <li class="step-card" data-check-id="step-11" onclick="toggleStep(this)">
+          <li class="step-card" id="step-11" data-check-id="step-11" onclick="toggleStep(this)">
             <div class="step-top-row">
               <span class="step-badge"><span class="step-number">11</span><span>Bake Covered</span></span>
               <span class="step-status-indicator">Tap when done</span>
+            </div>
+            <div class="step-schedule-row">
+              <span class="step-schedule-tag day-sun">🏆 Sunday • 1:50 PM</span>
+              <span class="step-schedule-sub">Add top cheese • ~45m from cold</span>
             </div>
             <h3 class="step-title">Tent with Sprayed Foil &amp; Bake 35 Mins at 375°F</h3>
             <p class="step-desc">
@@ -2464,10 +2699,13 @@
             <button type="button" class="inline-timer-btn" onclick="event.stopPropagation(); openTimer('covered');">⏱️ 35m Covered Bake</button>
           </li>
 
-          <li class="step-card" data-check-id="step-12" onclick="toggleStep(this)">
+          <li class="step-card" id="step-12" data-check-id="step-12" onclick="toggleStep(this)">
             <div class="step-top-row">
               <span class="step-badge"><span class="step-number">12</span><span>Brown the Top</span></span>
               <span class="step-status-indicator">Tap when done</span>
+            </div>
+            <div class="step-schedule-row">
+              <span class="step-schedule-tag day-sun">🏆 Sunday • 2:40 PM</span>
             </div>
             <h3 class="step-title">Bake Uncovered 15–20 Mins Until Blistered</h3>
             <p class="step-desc">
@@ -2476,10 +2714,14 @@
             <button type="button" class="inline-timer-btn" onclick="event.stopPropagation(); openTimer('brown');">⏱️ 18m Brown Top</button>
           </li>
 
-          <li class="step-card" data-check-id="step-13" onclick="toggleStep(this)">
+          <li class="step-card" id="step-13" data-check-id="step-13" onclick="toggleStep(this)">
             <div class="step-top-row">
               <span class="step-badge"><span class="step-number">13</span><span>The Mandatory Rest</span></span>
               <span class="step-status-indicator">Tap when done</span>
+            </div>
+            <div class="step-schedule-row">
+              <span class="step-schedule-tag day-sun">🏆 Sunday • ~3:00 PM</span>
+              <span class="step-schedule-sub">Rest till 3:30 PM • Transport insulated</span>
             </div>
             <h3 class="step-title">Rest 30 Minutes, Garnish &amp; Slice Razor-Sharp Squares</h3>
             <p class="step-desc">
@@ -2616,7 +2858,7 @@
       </div>
       <p class="footer-text">
         Dad Grills Competition Cook Sheet • Over-the-Top Smoked Lasagna<br>
-        Checklists auto-save in your browser from Saturday prep through Sunday turn-in.
+        Checklists auto-save in your browser from Friday prep through Sunday turn-in.
       </p>
       <div class="footer-links">
         <a href="index.html" class="footer-link">🫘 Hickory Smoked Baked Beans</a>
@@ -2641,6 +2883,7 @@
         <button type="button" class="timer-preset-pill" data-preset="simmer" onclick="selectTimerPreset('simmer')">15m Simmer</button>
         <button type="button" class="timer-preset-pill" data-preset="ricotta" onclick="selectTimerPreset('ricotta')">30m Ricotta</button>
         <button type="button" class="timer-preset-pill" data-preset="covered" onclick="selectTimerPreset('covered')">35m Covered</button>
+        <button type="button" class="timer-preset-pill" data-preset="coveredCold" onclick="selectTimerPreset('coveredCold')">45m Cold Bake</button>
         <button type="button" class="timer-preset-pill" data-preset="brown" onclick="selectTimerPreset('brown')">18m Brown</button>
         <button type="button" class="timer-preset-pill" data-preset="rest" onclick="selectTimerPreset('rest')">30m Rest</button>
       </div>
@@ -2746,69 +2989,41 @@
     }
 
     /* =====================================================================
-       DYNAMIC SUNDAY SERVE TIME & LIVE COUNTDOWN (Target: Sun Dec 13, 2026)
+       SCHEDULE JUMP LINKS & LIVE COUNTDOWN (Target: Sun Dec 13, 2026 4:00 PM)
        ===================================================================== */
-    function formatMinutesTo12h(totalMins) {
-      let mins = ((totalMins % 1440) + 1440) % 1440;
-      const h24 = Math.floor(mins / 60);
-      const m = mins % 60;
-      const ampm = h24 >= 12 ? 'PM' : 'AM';
-      const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
-      return `${h12}:${String(m).padStart(2, '0')} ${ampm}`;
+    function jumpToAnchor(id) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     }
 
-    function formatMinutesTo24h(totalMins) {
-      let mins = ((totalMins % 1440) + 1440) % 1440;
-      const h24 = Math.floor(mins / 60);
-      const m = mins % 60;
-      return `${String(h24).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
-    }
-
-    function setServeMinutes(mins, silent = false) {
-      appState.serveMinutes = mins;
-      saveState(appState);
-
-      document.querySelectorAll('.time-preset-btn').forEach(btn => {
-        btn.classList.toggle('active', Number(btn.dataset.mins) === mins);
-      });
-      const input = document.getElementById('custom-serve-time');
-      if (input) input.value = formatMinutesTo24h(mins);
-
-      // Update every Sunday offset badge
-      document.querySelectorAll('[data-offset]').forEach(badge => {
-        const offset = Number(badge.dataset.offset);
-        badge.textContent = formatMinutesTo12h(mins + offset);
-      });
-
-      // Update Hero banner references & accordion subtitle
-      document.getElementById('hero-serve-label').textContent = `Sunday, Dec 13 • ${formatMinutesTo12h(mins)}`;
-      document.getElementById('hero-ignite-time').textContent = formatMinutesTo12h(mins - 360);
-      document.getElementById('hero-rest-time').textContent = formatMinutesTo12h(mins - 30);
-      const schedSub = document.getElementById('schedule-subtitle');
-      if (schedSub) schedSub.textContent = `Starts tomorrow (Sat) → Sunday ${formatMinutesTo12h(mins)} turn-in`;
-
-      updateLiveCountdown();
-      if (!silent) showToast(`Schedule updated for Sunday ${formatMinutesTo12h(mins)} turn-in`);
-    }
-
-    function onCustomTimeChange(val) {
-      if (!val || !val.includes(':')) return;
-      const [h, m] = val.split(':').map(Number);
-      setServeMinutes(h * 60 + m);
+    function jumpToStep(stepId) {
+      const stepsAccordion = document.getElementById('sec-steps');
+      if (stepsAccordion && !stepsAccordion.open) {
+        stepsAccordion.open = true;
+        updateToggleBtnText();
+      }
+      const el = document.getElementById(stepId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        el.classList.remove('jump-highlight');
+        void el.offsetWidth;
+        el.classList.add('jump-highlight');
+        setTimeout(() => el.classList.remove('jump-highlight'), 1600);
+      }
     }
 
     function updateLiveCountdown() {
-      const mins = appState.serveMinutes || 960;
-      const h = Math.floor(mins / 60);
-      const m = mins % 60;
-      // Sunday, December 13, 2026 local time
-      const target = new Date(2026, 11, 13, h, m, 0);
+      // Sunday, December 13, 2026 at 4:00 PM local time
+      const target = new Date(2026, 11, 13, 16, 0, 0);
       const now = new Date();
       const diffMs = target - now;
       const el = document.getElementById('live-countdown');
+      if (!el) return;
 
       if (diffMs <= 0) {
-        el.textContent = '🏆 Turn-In Time!';
+        el.textContent = '🏆 Competition Time!';
         return;
       }
       const totalSecs = Math.floor(diffMs / 1000);
@@ -2895,7 +3110,7 @@
        COPY SHOPPING LIST
        ===================================================================== */
     function copyShoppingList() {
-      const lines = ['🔥 DAD GRILLS — OTT SMOKED COMPETITION LASAGNA SHOPPING LIST', 'Target Turn-In: Sunday, Dec 13 at ' + formatMinutesTo12h(appState.serveMinutes || 960), ''];
+      const lines = ['🔥 DAD GRILLS — OTT SMOKED COMPETITION LASAGNA SHOPPING LIST', 'Competition: Sunday, Dec 13 at 4:00 PM (Kingsport)', ''];
       const section = document.getElementById('sec-ingredients');
       section.querySelectorAll('.ing-group-header, .ingredient-item').forEach(node => {
         if (node.classList.contains('ing-group-header')) {
@@ -2958,7 +3173,8 @@
       check:   { secs: 5400, title: '🍲 1.5-Hr Sauce Check',   target: 'Add 1/2 cup water or broth if sauce looks too thick', doneMsg: '⏰ 1.5-Hr Mark! Check Dutch oven sauce consistency!' },
       simmer:  { secs: 900,  title: '🥛 Velvety Milk Simmer',  target: 'Uncovered simmer after crumbling meatball & adding milk', doneMsg: '🥛 15-min milk simmer complete! Taste & acidity check!' },
       ricotta: { secs: 1800, title: '🧀 Strain Ricotta',       target: 'Cheesecloth-lined sieve (prevents watery layers)', doneMsg: '🧀 Ricotta strained and ready to whip!' },
-      covered: { secs: 2100, title: '🥘 Covered Bake (375°F)', target: 'Sprayed heavy-duty foil tent until bubbling vigorously', doneMsg: '🥘 35m Covered Bake done! Pull foil to brown top!' },
+      covered:     { secs: 2100, title: '🥘 Covered Bake (375°F)',      target: 'Sprayed heavy-duty foil tent until bubbling vigorously', doneMsg: '🥘 35m Covered Bake done! Pull foil to brown top!' },
+      coveredCold: { secs: 2700, title: '🥘 Cold-Start Covered (375°F)', target: 'Add reserved top cheese; bake covered ~45m from fridge', doneMsg: '🥘 45m Cold-Start Covered Bake done! Pull foil to brown top!' },
       brown:   { secs: 1080, title: '✨ Uncovered Brown Top',  target: '375°F for 15–20 mins until golden & blistered', doneMsg: '✨ Check top crust! Optional 1–2m broil, then rest!' },
       rest:    { secs: 1800, title: '⏳ Mandatory 30m Rest',   target: 'Counter rest for razor-sharp competition layers', doneMsg: '🏆 30-Min Rest Complete! Garnish, slice & turn in!' }
     };
@@ -3071,7 +3287,7 @@
       if (navigator.share) {
         navigator.share({
           title: 'Dad Grills - Over-the-Top Smoked Competition Lasagna',
-          text: 'OTT Smoked Competition Lasagna with full Saturday–Sunday 4pm cook gameplan!',
+          text: 'OTT Smoked Competition Lasagna with full Friday–Sunday 4pm cook gameplan!',
           url: window.location.href
         }).catch(() => {});
       } else {
@@ -3095,7 +3311,7 @@
        INIT
        ===================================================================== */
     applySavedChecks();
-    setServeMinutes(appState.serveMinutes || 960, true);
+    updateLiveCountdown();
     updateToggleBtnText();
     setInterval(updateLiveCountdown, 1000);
   </script>
