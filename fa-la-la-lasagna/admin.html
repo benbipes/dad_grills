@@ -7,23 +7,34 @@
   <title>Host Admin — Fa la la la lasagna!</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Lora:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body class="admin-page">
+  <div class="evite-bg" aria-hidden="true">
+    <video class="evite-bg-video" autoplay loop muted playsinline preload="auto">
+      <source src="https://g0.evitecdn.com/assets/background_desktop/1762375855/backgrounds_holidays-snowy-forest_ani_desktop.mp4" type="video/mp4" />
+    </video>
+    <div class="evite-bg-overlay"></div>
+  </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <header class="hero">
-    <div class="hero-inner">
-      <div class="hero-badge">🔐 Host Control Panel</div>
-      <h1>Fa la la la lasagna!</h1>
-      <p class="hero-sub">Domico's Lodge • Manage Entries, Reveal Timer & Vote Log</p>
-      <div class="hero-meta-row">
-        <a href="./index.html" class="meta-pill" style="text-decoration: none;">← Voting Page</a>
-        <button id="logout-btn" class="meta-pill hidden" type="button" style="cursor: pointer;">Log Out</button>
+  <div class="hero-wrap">
+    <header class="hero">
+      <div class="hero-art-wrap">
+        <img class="hero-art" src="./header-lodge.jpg" alt="Snowy gingerbread lodge with pine trees and candy canes" />
       </div>
-    </div>
-  </header>
+      <div class="hero-inner">
+        <div class="hero-badge">🔐 Host Control Panel</div>
+        <h1>Fa la la la lasagna!</h1>
+        <p class="hero-sub">Domico's Lodge • Manage Entries, Live Results & Vote Log</p>
+        <div class="hero-meta-row">
+          <a href="./index.html" class="meta-pill" style="text-decoration: none;">← Voting Page</a>
+          <button id="logout-btn" class="meta-pill hidden" type="button" style="cursor: pointer;">Log Out</button>
+        </div>
+      </div>
+    </header>
+  </div>
 
   <main class="admin-container">
     <div id="admin-setup-banner" class="notice-card closed hidden">

@@ -7,24 +7,35 @@
   <title>Fa la la la lasagna! — Domico's Lodge Voting</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Lora:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
+  <div class="evite-bg" aria-hidden="true">
+    <video class="evite-bg-video" autoplay loop muted playsinline preload="auto">
+      <source src="https://g0.evitecdn.com/assets/background_desktop/1762375855/backgrounds_holidays-snowy-forest_ani_desktop.mp4" type="video/mp4" />
+    </video>
+    <div class="evite-bg-overlay"></div>
+  </div>
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <header class="hero">
-    <div class="hero-inner">
-      <div class="hero-badge">🎄 Annual Holiday Cook-Off</div>
-      <h1 id="event-title">Fa la la la lasagna!</h1>
-      <p id="event-subtitle" class="hero-sub">Domico's Lodge • Sunday, Dec 13 at 4:00 PM</p>
-      <div class="hero-meta-row">
-        <span id="pill-voting" class="meta-pill live-dot">Voting Open</span>
-        <span id="pill-reveal" class="meta-pill">🏆 Results After Voting • Final 8:00 PM</span>
+  <div class="hero-wrap">
+    <header class="hero">
+      <div class="hero-art-wrap">
+        <img class="hero-art" src="./header-lodge.jpg" alt="Snowy gingerbread lodge with pine trees and candy canes" />
       </div>
-    </div>
-  </header>
+      <div class="hero-inner">
+        <h1 id="event-title">Fa la la la lasagna!</h1>
+        <p class="hero-tagline">Join us for our annual lasagna competition!</p>
+        <p id="event-subtitle" class="hero-sub">Domico's Lodge • Sunday, Dec 13 at 4:00 PM</p>
+        <div class="hero-meta-row">
+          <span id="pill-voting" class="meta-pill live-dot">Voting Open</span>
+          <span id="pill-reveal" class="meta-pill">🏆 Results After Voting • Final 8:00 PM</span>
+        </div>
+      </div>
+    </header>
+  </div>
 
   <main class="container">
     <div id="setup-needed-banner" class="notice-card closed hidden">

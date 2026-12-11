@@ -6,14 +6,14 @@
   <title>Print Voting Sign — Fa la la la lasagna!</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Lora:wght@600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
       padding: 24px;
-      background: #FAF5EC;
-      color: #1F1A17;
+      background: #1E2A21;
+      color: #1C2621;
       font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
       display: flex;
       flex-direction: column;
@@ -35,42 +35,43 @@
       text-decoration: none;
       font-family: inherit;
     }
-    .btn-primary { background: #1B3B2B; color: #FFFDF9; }
-    .btn-outline { background: #FFF; color: #1F1A17; border: 1.5px solid #D9CEBF; }
+    .btn-primary { background: #1B5E48; color: #FFF; }
+    .btn-outline { background: #FFF; color: #1C2621; border: 1.5px solid #D8E0DC; }
     .poster {
       width: 100%;
       max-width: 620px;
-      background: #FFFDF9;
-      border: 6px double #D4A03C;
+      background: #F9FAFB;
+      border: 4px solid #1B5E48;
       border-radius: 24px;
-      padding: 36px 28px;
+      overflow: hidden;
       text-align: center;
-      box-shadow: 0 12px 32px rgba(19, 42, 31, 0.12);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
     }
-    .badge {
-      display: inline-block;
-      background: #1B3B2B;
-      color: #FCE9BD;
-      padding: 6px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 14px;
+    .poster-art {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 240px;
+      object-fit: cover;
+      object-position: center 42%;
+    }
+    .poster-body {
+      padding: 16px 28px 32px;
     }
     h1 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 46px;
-      line-height: 1.05;
-      color: #132A1F;
+      font-family: 'Cinzel Decorative', Georgia, serif;
+      font-size: 36px;
+      line-height: 1.1;
+      color: #B31B1B;
+      text-transform: uppercase;
       margin: 0 0 8px;
     }
     .sub {
+      font-family: 'Lora', Georgia, serif;
       font-size: 17px;
       font-weight: 700;
-      color: #B8292F;
-      margin: 0 0 22px;
+      color: #1B5E48;
+      margin: 0 0 20px;
     }
     .qr-box {
       display: inline-block;
@@ -123,18 +124,20 @@
   </div>
 
   <div class="poster">
-    <div class="badge">🎄 Domico's Lodge • Sunday, Dec 13</div>
-    <h1>Fa la la la lasagna!</h1>
-    <p class="sub">Scan to Vote for Your Favorites</p>
-    <div class="qr-box">
-      <img id="qr-img" alt="QR code to vote" />
+    <img class="poster-art" src="./header-lodge.jpg" alt="Snowy gingerbread lodge with pine trees and candy canes" />
+    <div class="poster-body">
+      <h1>Fa la la la lasagna!</h1>
+      <p class="sub">Domico's Lodge • Sunday, Dec 13 at 4:00 PM</p>
+      <div class="qr-box">
+        <img id="qr-img" alt="QR code to vote" />
+      </div>
+      <p class="cta">Scan to Vote: 1 Dinner + 1 Dessert Lasagna</p>
+      <p class="instructions">
+        Point your phone camera at the code above to cast your ballot.<br />
+        See <strong>live results</strong> right after you vote — final winners lock in at <strong>8:00 PM</strong>!
+      </p>
+      <div id="vote-url" class="url-pill"></div>
     </div>
-    <p class="cta">Pick 1 Dinner + 1 Dessert Lasagna</p>
-    <p class="instructions">
-      Point your phone camera at the code above to cast your ballot.<br />
-      See <strong>live results</strong> right after you vote — final winners lock in at <strong>8:00 PM</strong>!
-    </p>
-    <div id="vote-url" class="url-pill"></div>
   </div>
 
   <script src="./config.js"></script>

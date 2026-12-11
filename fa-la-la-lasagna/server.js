@@ -447,6 +447,7 @@ const PUBLIC_FILES = new Set([
   'api.js',
   'app.js',
   'admin.js',
+  'header-lodge.jpg',
 ]);
 
 app.get('/:file', (req, res, next) => {
