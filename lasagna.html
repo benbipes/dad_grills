@@ -1,0 +1,3103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#12100e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Dad Grills - Over-the-Top Smoked Competition Lasagna</title>
+  <meta name="description" content="Over-the-Top (OTT) Smoked Competition Lasagna with real wood smoke, slow-simmered bolognese, whipped roasted-garlic ricotta, three-cheese blend, and full Saturday–Sunday 4pm cook schedule.">
+  <link rel="icon" type="image/png" href="dad_grills_emblem.png">
+  <link rel="apple-touch-icon" href="dad_grills_emblem.png">
+
+  <!-- OpenGraph / Social Cards -->
+  <meta property="og:title" content="Dad Grills - Over-the-Top Smoked Competition Lasagna">
+  <meta property="og:description" content="OTT Smoked Meatball over slow-simmered San Marzano bolognese, whipped roasted-garlic ricotta, and three-cheese blend. Full weekend schedule for Sunday 4:00 PM turn-in.">
+  <meta property="og:image" content="lasagna_hero.jpg">
+  <meta property="og:type" content="article">
+
+  <style>
+    :root {
+      --bg-main: #110f0d;
+      --bg-surface: #1a1715;
+      --bg-surface-elevated: #24201d;
+      --bg-surface-hover: #2e2925;
+      --border-subtle: #2b2622;
+      --border-accent: #f97316;
+      --primary: #f97316;
+      --primary-hover: #ea580c;
+      --primary-glow: rgba(249, 115, 22, 0.25);
+      --ember-red: #ef4444;
+      --ember-red-glow: rgba(239, 68, 68, 0.2);
+      --amber-gold: #f59e0b;
+      --emerald-green: #10b981;
+      --cream-ricotta: #fef3c7;
+      --text-main: #fafaf9;
+      --text-muted: #a8a29e;
+      --text-dim: #78716c;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.55);
+      --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.7);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: calc(env(safe-area-inset-bottom) + 36px);
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+      overflow-x: hidden;
+    }
+
+    /* Top Sticky Navigation Bar */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(17, 15, 13, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+      min-width: 0;
+      flex-shrink: 1;
+    }
+
+    .nav-emblem-wrap {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(249, 115, 22, 0.08);
+      border: 1px solid rgba(249, 115, 22, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    }
+
+    .nav-emblem {
+      height: 34px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .nav-title-group {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .nav-brand-title {
+      font-size: 1.05rem;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-brand-sub {
+      font-size: 0.65rem;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-top: 2px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .nav-switch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 6px 10px;
+      border-radius: var(--radius-full);
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .nav-switch-btn:hover {
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .nav-ig-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      color: #ffffff;
+      padding: 7px 12px;
+      border-radius: var(--radius-full);
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 3px 10px rgba(220, 39, 67, 0.35);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .nav-ig-btn:active {
+      transform: scale(0.96);
+      opacity: 0.9;
+    }
+
+    .nav-ig-btn svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+    }
+
+    /* Container */
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    /* Hero Media Section */
+    .hero {
+      margin-top: 12px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      position: relative;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-img-wrap {
+      position: relative;
+      width: 100%;
+      height: 255px;
+      overflow: hidden;
+      background: #1d1612;
+    }
+
+    @media (min-width: 520px) {
+      .hero-img-wrap {
+        height: 330px;
+      }
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-gradient-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(17, 15, 13, 0.97) 0%, rgba(17, 15, 13, 0.35) 48%, rgba(17, 15, 13, 0.18) 100%);
+    }
+
+    .hero-badge-row {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      pointer-events: none;
+    }
+
+    .tag-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(17, 15, 13, 0.88);
+      border: 1px solid rgba(249, 115, 22, 0.45);
+      color: #fed7aa;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: var(--radius-full);
+      backdrop-filter: blur(8px);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .tag-badge.temp-tag {
+      background: rgba(239, 68, 68, 0.92);
+      border-color: rgba(254, 202, 202, 0.55);
+      color: #fff;
+    }
+
+    /* Title & Meta Header */
+    .recipe-header {
+      padding: 16px 16px 18px;
+      background: var(--bg-surface);
+    }
+
+    .recipe-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--primary);
+      font-size: 0.72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    .recipe-title {
+      font-size: clamp(1.5rem, 5.5vw, 1.95rem);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .recipe-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.48;
+      margin-bottom: 16px;
+    }
+
+    /* Live Competition Turn-In Banner */
+    .turnin-banner {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.14) 0%, rgba(249, 115, 22, 0.14) 100%);
+      border: 1px solid rgba(249, 115, 22, 0.4);
+      border-left: 4px solid var(--ember-red);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .turnin-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .turnin-heading {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .countdown-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(17, 15, 13, 0.78);
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      color: #fde68a;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+    }
+
+    .turnin-sub {
+      font-size: 0.8rem;
+      color: #fed7aa;
+      line-height: 1.42;
+    }
+
+    .turnin-sub strong {
+      color: #fff;
+    }
+
+    /* Quick Stats Grid (2x3) */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .stat-card {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 9px 6px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+    }
+
+    .stat-icon {
+      font-size: 1rem;
+      margin-bottom: 2px;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-dim);
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+    }
+
+    .stat-value {
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: var(--text-main);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+    }
+
+    .stat-value.highlight-red { color: #fca5a5; }
+    .stat-value.highlight-orange { color: #fdba74; }
+    .stat-value.highlight-gold { color: #fde68a; }
+
+    /* Action Bar */
+    .action-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    @media (max-width: 420px) {
+      .action-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .action-btn {
+      height: 40px;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-full);
+      color: #e7e5e4;
+      font-size: 0.75rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      padding: 0 8px;
+    }
+
+    .action-btn:hover {
+      border-color: rgba(249, 115, 22, 0.5);
+      color: #fff;
+    }
+
+    .action-btn:active {
+      transform: scale(0.96);
+    }
+
+    .action-btn.active {
+      background: rgba(249, 115, 22, 0.18);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Master Progress & Controls */
+    .master-toggle-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 16px 0 10px;
+      padding: 0 4px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .progress-summary {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .progress-bar-mini {
+      width: 72px;
+      height: 6px;
+      border-radius: var(--radius-full);
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--emerald-green));
+      transition: width 0.25s ease;
+    }
+
+    .master-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .toggle-all-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--primary);
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 9px;
+      border-radius: var(--radius-sm);
+      transition: background 0.15s ease;
+    }
+
+    .toggle-all-btn:hover {
+      background: rgba(249, 115, 22, 0.12);
+    }
+
+    .toggle-all-btn.reset-btn {
+      color: var(--text-dim);
+    }
+
+    .toggle-all-btn.reset-btn:hover {
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.1);
+    }
+
+    /* Collapsible Accordion Sections */
+    .recipe-accordion {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      margin-bottom: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .recipe-accordion[open] {
+      border-color: rgba(249, 115, 22, 0.4);
+    }
+
+    .accordion-header {
+      list-style: none;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+      background: var(--bg-surface);
+      transition: background 0.15s ease;
+      min-height: 58px;
+      gap: 10px;
+    }
+
+    .accordion-header::-webkit-details-marker {
+      display: none;
+    }
+
+    .accordion-header:active {
+      background: var(--bg-surface-elevated);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .header-icon-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: rgba(249, 115, 22, 0.12);
+      border: 1px solid rgba(249, 115, 22, 0.28);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .header-icon-badge.red-accent {
+      background: rgba(239, 68, 68, 0.13);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: var(--ember-red);
+    }
+
+    .header-icon-badge.gold-accent {
+      background: rgba(245, 158, 11, 0.13);
+      border-color: rgba(245, 158, 11, 0.35);
+      color: var(--amber-gold);
+    }
+
+    .header-icon-badge.green-accent {
+      background: rgba(16, 185, 129, 0.13);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: var(--emerald-green);
+    }
+
+    .header-title-wrap {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .accordion-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+      line-height: 1.18;
+    }
+
+    .accordion-subtitle {
+      font-size: 0.74rem;
+      color: var(--text-dim);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .chevron-icon {
+      width: 20px;
+      height: 20px;
+      color: var(--text-muted);
+      transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      flex-shrink: 0;
+    }
+
+    .recipe-accordion[open] .chevron-icon {
+      transform: rotate(180deg);
+      color: var(--primary);
+    }
+
+    .accordion-content {
+      padding: 6px 14px 18px;
+      border-top: 1px solid var(--border-subtle);
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Target Serve Time Adjuster Bar */
+    .serve-time-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      margin: 10px 0 14px;
+    }
+
+    .serve-time-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #fed7aa;
+    }
+
+    .serve-time-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .time-preset-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      border-radius: var(--radius-sm);
+      padding: 5px 9px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .time-preset-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .custom-time-input {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: #fff;
+      border-radius: var(--radius-sm);
+      padding: 4px 7px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      font-family: inherit;
+    }
+
+    /* Timeline Day Headers & Cards */
+    .day-divider {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 14px 0 9px;
+      padding: 7px 11px;
+      border-radius: var(--radius-sm);
+      background: rgba(249, 115, 22, 0.1);
+      border: 1px solid rgba(249, 115, 22, 0.25);
+    }
+
+    .day-divider.sunday {
+      background: rgba(239, 68, 68, 0.11);
+      border-color: rgba(239, 68, 68, 0.3);
+    }
+
+    .day-divider-title {
+      font-size: 0.8rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #fff;
+    }
+
+    .day-divider-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #fdba74;
+    }
+
+    .day-divider.sunday .day-divider-tag {
+      color: #fca5a5;
+    }
+
+    .timeline-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .timeline-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 11px 12px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .timeline-item:hover {
+      border-color: rgba(249, 115, 22, 0.3);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .timeline-item.highlight-turnin {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.13) 0%, rgba(249, 115, 22, 0.11) 100%);
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    .timeline-item.highlight-critical {
+      border-left: 3px solid var(--amber-gold);
+    }
+
+    .timeline-item.checked {
+      opacity: 0.52;
+      background: rgba(16, 185, 129, 0.04);
+      border-color: rgba(16, 185, 129, 0.25);
+    }
+
+    .timeline-item.checked .tl-title,
+    .timeline-item.checked .tl-desc {
+      text-decoration: line-through;
+      color: var(--text-dim);
+    }
+
+    .tl-time-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-width: 78px;
+      flex-shrink: 0;
+    }
+
+    .tl-time-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: #fdba74;
+      background: rgba(249, 115, 22, 0.14);
+      border: 1px solid rgba(249, 115, 22, 0.3);
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .timeline-item.highlight-turnin .tl-time-badge {
+      color: #a7f3d0;
+      background: rgba(16, 185, 129, 0.2);
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    .tl-duration {
+      font-size: 0.66rem;
+      color: var(--text-dim);
+      font-weight: 700;
+      margin-top: 3px;
+      padding-left: 2px;
+    }
+
+    .tl-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .tl-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.3;
+      margin-bottom: 2px;
+    }
+
+    .tl-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.42;
+    }
+
+    .inline-timer-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 7px;
+      background: rgba(249, 115, 22, 0.14);
+      border: 1px solid rgba(249, 115, 22, 0.4);
+      color: #fed7aa;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .inline-timer-btn:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Ingredients Scaler & Consolidated Totals */
+    .scaler-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 8px 11px;
+      margin: 10px 0 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .scaler-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .scaler-btns {
+      display: flex;
+      gap: 5px;
+    }
+
+    .scale-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      border-radius: var(--radius-sm);
+      padding: 5px 10px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .scale-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .totals-callout {
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+
+    .totals-callout-title {
+      font-size: 0.74rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #fde68a;
+      margin-bottom: 6px;
+    }
+
+    .totals-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .total-chip {
+      font-size: 0.74rem;
+      color: #f5f5f4;
+      background: rgba(17, 15, 13, 0.65);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      border-radius: var(--radius-sm);
+      padding: 4px 8px;
+      font-weight: 600;
+    }
+
+    .total-chip strong {
+      color: #fde68a;
+      font-weight: 900;
+    }
+
+    /* Ingredient Sub-groups */
+    .ing-group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 16px 0 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .ing-group-header:first-of-type {
+      margin-top: 6px;
+    }
+
+    .ing-group-title {
+      font-size: 0.86rem;
+      font-weight: 900;
+      color: #fed7aa;
+      letter-spacing: 0.01em;
+    }
+
+    .ing-group-count {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+
+    .ingredients-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .ingredient-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.045);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      min-height: 44px;
+    }
+
+    .ingredient-item:hover {
+      background: rgba(255, 255, 255, 0.045);
+    }
+
+    .ingredient-item.checked {
+      opacity: 0.52;
+      background: rgba(0, 0, 0, 0.22);
+    }
+
+    .ingredient-item.checked .ing-text,
+    .ingredient-item.checked .ing-amount {
+      text-decoration: line-through;
+      color: var(--text-dim);
+    }
+
+    .ing-checkbox {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 2px solid #44403c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      transition: all 0.15s ease;
+    }
+
+    .ingredient-item.checked .ing-checkbox,
+    .timeline-item.checked .ing-checkbox {
+      background: var(--emerald-green);
+      border-color: var(--emerald-green);
+    }
+
+    .ing-checkbox svg {
+      width: 12px;
+      height: 12px;
+      fill: none;
+      stroke: #fff;
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0;
+      transform: scale(0.6);
+      transition: all 0.15s ease;
+    }
+
+    .ingredient-item.checked .ing-checkbox svg,
+    .timeline-item.checked .ing-checkbox svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .ing-content {
+      flex: 1;
+      line-height: 1.42;
+      font-size: 0.9rem;
+    }
+
+    .ing-amount {
+      font-weight: 900;
+      color: #fff;
+      margin-right: 4px;
+    }
+
+    .ing-text {
+      color: #e7e5e4;
+    }
+
+    .ing-note {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .special-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.64rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-left: 6px;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    .special-badge.warn {
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
+    .special-badge.key {
+      background: rgba(249, 115, 22, 0.2);
+      border: 1px solid rgba(249, 115, 22, 0.4);
+      color: #fdba74;
+    }
+
+    .special-badge.opt {
+      background: rgba(168, 162, 158, 0.15);
+      border: 1px solid rgba(168, 162, 158, 0.35);
+      color: #d6d3d1;
+    }
+
+    /* Phase Dividers & Steps */
+    .phase-banner {
+      margin: 18px 0 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(90deg, rgba(249, 115, 22, 0.16) 0%, rgba(249, 115, 22, 0.04) 100%);
+      border-left: 4px solid var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .phase-banner:first-of-type {
+      margin-top: 8px;
+    }
+
+    .phase-banner.phase-smoke {
+      background: linear-gradient(90deg, rgba(239, 68, 68, 0.18) 0%, rgba(239, 68, 68, 0.04) 100%);
+      border-left-color: var(--ember-red);
+    }
+
+    .phase-banner.phase-assemble {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.16) 0%, rgba(245, 158, 11, 0.04) 100%);
+      border-left-color: var(--amber-gold);
+    }
+
+    .phase-banner.phase-bake {
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.16) 0%, rgba(16, 185, 129, 0.04) 100%);
+      border-left-color: var(--emerald-green);
+    }
+
+    .phase-name {
+      font-size: 0.84rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #fff;
+    }
+
+    .phase-meta {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .steps-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .step-card {
+      background: rgba(255, 255, 255, 0.024);
+      border: 1px solid rgba(255, 255, 255, 0.055);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .step-card:hover {
+      border-color: rgba(249, 115, 22, 0.35);
+      background: rgba(255, 255, 255, 0.038);
+    }
+
+    .step-card.completed {
+      border-color: rgba(16, 185, 129, 0.35);
+      background: rgba(16, 185, 129, 0.045);
+      opacity: 0.62;
+    }
+
+    .step-card.completed .step-desc {
+      text-decoration: line-through;
+      color: var(--text-dim);
+    }
+
+    .step-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+
+    .step-number {
+      width: 23px;
+      height: 23px;
+      border-radius: var(--radius-full);
+      background: rgba(249, 115, 22, 0.16);
+      border: 1px solid rgba(249, 115, 22, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    .step-card.completed .step-number {
+      background: var(--emerald-green);
+      border-color: var(--emerald-green);
+      color: #fff;
+    }
+
+    .step-status-indicator {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-dim);
+    }
+
+    .step-card.completed .step-status-indicator {
+      color: var(--emerald-green);
+    }
+
+    .step-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 5px;
+      line-height: 1.3;
+    }
+
+    .step-desc {
+      font-size: 0.9rem;
+      color: #d6d3d1;
+      line-height: 1.5;
+    }
+
+    .step-tip {
+      margin-top: 9px;
+      background: rgba(245, 158, 11, 0.08);
+      border-left: 3px solid var(--amber-gold);
+      padding: 8px 10px;
+      border-radius: 4px;
+      font-size: 0.79rem;
+      color: #fef08a;
+      line-height: 1.44;
+    }
+
+    .step-tip.red-tip {
+      background: rgba(239, 68, 68, 0.09);
+      border-left-color: var(--ember-red);
+      color: #fecaca;
+    }
+
+    .step-tip.green-tip {
+      background: rgba(16, 185, 129, 0.09);
+      border-left-color: var(--emerald-green);
+      color: #a7f3d0;
+    }
+
+    /* Visual 9x13 Lasagna Layer Blueprint */
+    .layer-blueprint {
+      margin-top: 12px;
+      background: #14110f;
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      cursor: default;
+    }
+
+    .layer-blueprint-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .layer-blueprint-title {
+      font-size: 0.76rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #fed7aa;
+    }
+
+    .layer-blueprint-sub {
+      font-size: 0.68rem;
+      color: var(--text-dim);
+      font-weight: 700;
+    }
+
+    .layer-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .layer-row {
+      border-radius: 9px;
+      padding: 8px 10px;
+      border-left: 4px solid var(--primary);
+      background: var(--bg-surface-elevated);
+    }
+
+    .layer-row.top-crust {
+      border-left-color: #f59e0b;
+      background: rgba(245, 158, 11, 0.12);
+    }
+
+    .layer-row.l3 {
+      border-left-color: #ef4444;
+      background: rgba(239, 68, 68, 0.09);
+    }
+
+    .layer-row.l2 {
+      border-left-color: #f97316;
+      background: rgba(249, 115, 22, 0.09);
+    }
+
+    .layer-row.l1 {
+      border-left-color: #fb923c;
+      background: rgba(251, 146, 60, 0.08);
+    }
+
+    .layer-row.base {
+      border-left-color: #b91c1c;
+      background: rgba(185, 28, 28, 0.14);
+    }
+
+    .layer-row-name {
+      font-size: 0.74rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+
+    .layer-row-detail {
+      font-size: 0.8rem;
+      color: #e7e5e4;
+      line-height: 1.4;
+    }
+
+    /* Notes / Gear Grid */
+    .notes-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .note-card {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 13px;
+    }
+
+    .note-card.judge-card {
+      border-left: 4px solid var(--amber-gold);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.09) 0%, var(--bg-surface-elevated) 65%);
+    }
+
+    .note-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+
+    .note-body {
+      font-size: 0.84rem;
+      color: #d6d3d1;
+      line-height: 1.48;
+    }
+
+    /* Instagram Promo Card */
+    .ig-promo-card {
+      background: linear-gradient(145deg, #1e1916 0%, #14110f 100%);
+      border: 1px solid rgba(220, 39, 67, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 22px 18px;
+      margin: 20px 0 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .ig-promo-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(220, 39, 67, 0.12) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .ig-logo-wrap {
+      width: 96px;
+      height: 104px;
+      margin-bottom: 8px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ig-logo-img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 12px rgba(249, 115, 22, 0.35));
+    }
+
+    .ig-handle {
+      font-size: 1.22rem;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .ig-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      max-width: 380px;
+      margin-bottom: 16px;
+      line-height: 1.45;
+    }
+
+    .ig-action-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      color: #ffffff;
+      padding: 12px 24px;
+      border-radius: var(--radius-full);
+      font-size: 0.94rem;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 6px 20px rgba(220, 39, 67, 0.4);
+      transition: transform 0.15s ease;
+      width: 100%;
+      max-width: 260px;
+      min-height: 46px;
+    }
+
+    .ig-action-link:active { transform: scale(0.97); }
+    .ig-action-link svg { width: 19px; height: 19px; fill: currentColor; }
+
+    /* Multi-Preset Pit Timer Modal */
+    .timer-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(0, 0, 0, 0.84);
+      backdrop-filter: blur(12px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .timer-overlay.open {
+      display: flex;
+    }
+
+    .timer-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-lg);
+      padding: 22px 18px;
+      width: 100%;
+      max-width: 390px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .timer-close-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-full);
+      color: var(--text-muted);
+      cursor: pointer;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    .timer-title {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+
+    .timer-target {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .timer-presets {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .timer-preset-pill {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      color: #d6d3d1;
+      border-radius: var(--radius-full);
+      padding: 5px 10px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .timer-preset-pill.active {
+      background: rgba(249, 115, 22, 0.2);
+      border-color: var(--primary);
+      color: #fed7aa;
+    }
+
+    .timer-display {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 2.85rem;
+      font-weight: 900;
+      color: var(--primary);
+      letter-spacing: 2px;
+      margin: 8px 0 16px;
+      text-shadow: 0 0 16px rgba(249, 115, 22, 0.4);
+    }
+
+    .timer-controls {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 7px;
+    }
+
+    .timer-btn {
+      height: 42px;
+      border-radius: var(--radius-md);
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease;
+    }
+
+    .timer-btn:active { transform: scale(0.95); }
+    .timer-btn.start { background: var(--primary); color: #fff; }
+    .timer-btn.reset { background: var(--bg-surface-elevated); color: var(--text-muted); border: 1px solid var(--border-subtle); }
+    .timer-btn.add-time { background: var(--bg-surface-elevated); color: var(--primary); border: 1px solid var(--border-subtle); }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: calc(env(safe-area-inset-bottom) + 18px);
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: rgba(28, 25, 23, 0.96);
+      border: 1px solid var(--border-accent);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: var(--radius-full);
+      font-size: 0.82rem;
+      font-weight: 700;
+      backdrop-filter: blur(10px);
+      z-index: 1100;
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: var(--shadow-md);
+      pointer-events: none;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 22px;
+      border-top: 1px solid var(--border-subtle);
+      padding: 22px 0 10px;
+      text-align: center;
+    }
+
+    .footer-logo-wrap {
+      width: 68px;
+      height: 84px;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .footer-logo {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.6));
+    }
+
+    .footer-text {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-size: 0.78rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-link {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .footer-link:hover {
+      text-decoration: underline;
+    }
+
+    .footer-sep {
+      color: var(--text-dim);
+    }
+
+    @media print {
+      .top-nav, .action-bar, .master-toggle-wrap, .serve-time-bar, .scaler-bar, .inline-timer-btn, .ig-promo-card, .timer-overlay, .toast {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+        color: #111;
+      }
+      .hero, .recipe-accordion, .step-card, .ingredient-item, .timeline-item, .note-card {
+        background: #fff !important;
+        color: #111 !important;
+        border-color: #ccc !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Top Bar -->
+  <header class="top-nav">
+    <a href="#" class="nav-brand">
+      <div class="nav-emblem-wrap">
+        <img src="dad_grills_emblem.png" alt="Dad Grills Emblem" class="nav-emblem">
+      </div>
+      <div class="nav-title-group">
+        <span class="nav-brand-title">DAD GRILLS</span>
+        <span class="nav-brand-sub">Competition Cook Sheet</span>
+      </div>
+    </a>
+    <div class="nav-actions">
+      <a href="index.html" class="nav-switch-btn" title="View Smoked Baked Beans">🫘 Beans</a>
+      <a href="https://www.instagram.com/dad_grills" target="_blank" rel="noopener noreferrer" class="nav-ig-btn">
+        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        <span>@dad_grills</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- HERO SECTION -->
+    <article class="hero">
+      <div class="hero-img-wrap">
+        <img src="lasagna_hero.jpg" alt="Over-the-Top Smoked Competition Lasagna with mahogany bolognese, whipped garlic ricotta, and blistered cheese crust" class="hero-img">
+        <div class="hero-gradient-overlay"></div>
+        <div class="hero-badge-row">
+          <span class="tag-badge">🏆 Competition Entry • OTT Method</span>
+          <span class="tag-badge temp-tag">🔥 250°F Smoke → 375°F Bake</span>
+        </div>
+      </div>
+
+      <div class="recipe-header">
+        <div class="recipe-kicker">🔥 Over-the-Top Smoked Bolognese • Whipped Garlic Ricotta • 3-Cheese Blend</div>
+        <h1 class="recipe-title">Over-the-Top Smoked Competition Lasagna</h1>
+        <p class="recipe-subtitle">
+          This recipe uses the Over-the-Top (OTT) method to infuse real wood smoke and rendered fat directly into a slow-simmered bolognese base before layering it with whipped garlic ricotta and a three-cheese blend.
+        </p>
+
+        <!-- Competition Turn-In Countdown Banner -->
+        <div class="turnin-banner">
+          <div class="turnin-top">
+            <span class="turnin-heading">🎯 Target Turn-In: <span id="hero-serve-label">Sunday, Dec 13 • 4:00 PM</span></span>
+            <span class="countdown-pill" id="live-countdown">Calculating…</span>
+          </div>
+          <div class="turnin-sub">
+            <strong>Start Prep Tomorrow (Sat, Dec 12):</strong> Roast garlic, strain ricotta, shred block cheeses &amp; dice soffritto. On Sunday, fire the pit at <strong id="hero-ignite-time">10:00 AM</strong> so your lasagna hits the mandatory 30-min rest at <strong id="hero-rest-time">3:30 PM</strong>.
+          </div>
+        </div>
+
+        <!-- Quick Stats Grid -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-icon">🥘</span>
+            <span class="stat-label">Yield</span>
+            <span class="stat-value">1 Deep 9×13 (12)</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon">🔪</span>
+            <span class="stat-label">Prep Time</span>
+            <span class="stat-value">45 mins</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon">🔥</span>
+            <span class="stat-label">Smoke &amp; Bake</span>
+            <span class="stat-value highlight-orange">3.5–4 hrs</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon">⏳</span>
+            <span class="stat-label">Mandatory Rest</span>
+            <span class="stat-value highlight-gold">30 mins</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon">🌡️</span>
+            <span class="stat-label">Meatball Pull</span>
+            <span class="stat-value highlight-red">155°F (68°C)</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon">🪵</span>
+            <span class="stat-label">Smoke Wood</span>
+            <span class="stat-value">Cherry / Hickory</span>
+          </div>
+        </div>
+
+        <!-- Quick Action Bar -->
+        <div class="action-bar">
+          <button type="button" class="action-btn" id="wake-lock-btn" onclick="toggleWakeLock()">
+            <span>💡</span><span id="wake-lock-label">Cook Mode</span>
+          </button>
+          <button type="button" class="action-btn" onclick="openTimer('ott')">
+            <span>⏱️</span><span>Pit Timers</span>
+          </button>
+          <button type="button" class="action-btn" onclick="copyShoppingList()">
+            <span>📋</span><span>Copy List</span>
+          </button>
+          <button type="button" class="action-btn" onclick="shareRecipe()">
+            <span>🔗</span><span>Share</span>
+          </button>
+        </div>
+      </div>
+    </article>
+
+    <!-- MASTER CONTROLS & PROGRESS -->
+    <div class="master-toggle-wrap">
+      <div class="progress-summary">
+        <span id="progress-text">0 / 0 Done</span>
+        <div class="progress-bar-mini"><div class="progress-bar-fill" id="progress-fill"></div></div>
+      </div>
+      <div class="master-controls">
+        <button type="button" class="toggle-all-btn" id="toggle-all-btn" onclick="toggleAllSections()">Collapse All</button>
+        <button type="button" class="toggle-all-btn reset-btn" onclick="resetProgress()">Reset</button>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 1: WEEKEND COMPETITION TIMELINE (SAT PREP -> SUN 4PM SERVE) -->
+    <!-- =================================================================== -->
+    <details class="recipe-accordion" id="sec-schedule" open>
+      <summary class="accordion-header">
+        <div class="header-left">
+          <div class="header-icon-badge red-accent">📅</div>
+          <div class="header-title-wrap">
+            <h2 class="accordion-title">Competition Gameplan &amp; Schedule</h2>
+            <span class="accordion-subtitle" id="schedule-subtitle">Starts tomorrow (Sat) → Sunday 4:00 PM turn-in</span>
+          </div>
+        </div>
+        <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </summary>
+
+      <div class="accordion-content">
+        <!-- Target Serve Time Adjuster -->
+        <div class="serve-time-bar">
+          <span class="serve-time-label">🎯 Sunday Turn-In Time:</span>
+          <div class="serve-time-controls">
+            <button type="button" class="time-preset-btn" data-mins="900" onclick="setServeMinutes(900)">3:00 PM</button>
+            <button type="button" class="time-preset-btn active" data-mins="960" onclick="setServeMinutes(960)">4:00 PM</button>
+            <button type="button" class="time-preset-btn" data-mins="1020" onclick="setServeMinutes(1020)">5:00 PM</button>
+            <input type="time" id="custom-serve-time" class="custom-time-input" value="16:00" aria-label="Custom Sunday turn-in time" onchange="onCustomTimeChange(this.value)">
+          </div>
+        </div>
+
+        <!-- DAY 1: SATURDAY PREP -->
+        <div class="day-divider">
+          <span class="day-divider-title">Day 1 • Tomorrow (Saturday, Dec 12)</span>
+          <span class="day-divider-tag">Shop &amp; Prep Ahead</span>
+        </div>
+
+        <ul class="timeline-list">
+          <li class="timeline-item" data-check-id="tl-sat-1" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="tl-time-col">
+              <span class="tl-time-badge">SAT AM</span>
+              <span class="tl-duration">Shopping</span>
+            </div>
+            <div class="tl-body">
+              <div class="tl-title">Grocery Run &amp; Pit Supplies</div>
+              <div class="tl-desc">Pick up chuck, Italian sausage, pancetta, San Marzano tomatoes, dry red wine, <strong>block</strong> low-moisture mozzarella &amp; aged provolone (no bagged pre-shredded!), whole-milk ricotta, bronze-die no-boil or fresh lasagna sheets, and cherry or hickory wood chunks.</div>
+            </div>
+          </li>
+
+          <li class="timeline-item" data-check-id="tl-sat-2" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="tl-time-col">
+              <span class="tl-time-badge">SAT PM</span>
+              <span class="tl-duration">45 mins</span>
+            </div>
+            <div class="tl-body">
+              <div class="tl-title">Roast 1 Whole Head of Garlic</div>
+              <div class="tl-desc">Slice the top off 1 whole head of garlic, drizzle with olive oil, wrap tightly in foil, and roast at 400°F for 40–45 minutes until caramelized and soft. Cool, squeeze into a smooth paste, and refrigerate (or stage 2 tsp garlic confit).</div>
+            </div>
+          </li>
+
+          <li class="timeline-item" data-check-id="tl-sat-3" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="tl-time-col">
+              <span class="tl-time-badge">SAT PM</span>
+              <span class="tl-duration">30m+ / O/N</span>
+            </div>
+            <div class="tl-body">
+              <div class="tl-title">Strain the Whole-Milk Ricotta</div>
+              <div class="tl-desc">Line a fine-mesh sieve with cheesecloth over a bowl, add 24 oz (3 cups) whole-milk ricotta, cover, and chill overnight (or minimum 30 min Sunday) to eliminate excess whey and prevent watery layers.</div>
+            </div>
+          </li>
+
+          <li class="timeline-item" data-check-id="tl-sat-4" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="tl-time-col">
+              <span class="tl-time-badge">SAT PM</span>
+              <span class="tl-duration">25 mins</span>
+            </div>
+            <div class="tl-body">
+              <div class="tl-title">Freshly Shred Cheeses &amp; Brunoise Soffritto</div>
+              <div class="tl-desc">Shred 16 oz mozzarella &amp; 4 oz provolone, grate 1¾ cups total Parmigiano-Reggiano (portioned: ½ c meatball, ¾ c ricotta, ½ c top crust), finely dice onion/carrots/celery (brunoise), and mince pancetta. Store airtight in fridge.</div>
+            </div>
+          </li>
+
+          <li class="timeline-item" data-check-id="tl-sat-5" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="tl-time-col">
+              <span class="tl-time-badge">SAT EVE</span>
+              <span class="tl-duration">10 mins</span>
+            </div>
+            <div class="tl-body">
+              <div class="tl-title">Dry-Fit Your OTT Smoker Rig</div>
+              <div class="tl-desc">Test your sturdy wire cooling rack across the rim of your uncovered 5–6 qt Dutch oven (or deep foil roasting pan) on the smoker grate. Verify fuel, cherry/hickory chunks, heavy-duty foil, nonstick spray, and thermometer probe batteries.</div>
+            </div>
+          </li>
+        </ul>
+
+        <!-- DAY 2: SUNDAY COOK DAY -->
+        <div class="day-divider sunday">
+          <span class="day-divider-title">Day 2 • Sunday, Dec 13 (Competition Cook)</span>
+          <span class="day-divider-tag">Reverse-Timed to Turn-In</span>
+        </div>
+
+        <ul class="timeline-list">
+          <li class="timeline-item" data-check-id="tl-sun-1" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="tl-time-col">
+              <span class="tl-time-badge" data-offset="-360">10:00 AM</span>
+              <span class="tl-duration">35 min warmup</span>
+            </div>
+            <div class="tl-body">
+              <div class="tl-title">Light Smoker &amp; Dial In 250°F (121°C) Indirect</div>
+              <div class="tl-desc">Ignite smoker for clean thin blue smoke at 250°F using cherry (sweet smoke, mahogany bark) or hickory (bold pitmaster punch) wood chunks.</div>
+            </div>
+          </li>
+
+          <li class="timeline-item" data-check-id="tl-sun-2" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="tl-time-col">
+              <span class="tl-time-badge" data-offset="-325">10:35 AM</span>
+              <span class="tl-duration">45 mins</span>
+            </div>
+            <div class="tl-body">
+              <div class="tl-title">Phase 1: Form Giant Meatball &amp; Build Bolognese Base</div>
+              <div class="tl-desc">Soak panko in 1/3 c milk (5m), gently form 6–7" flattened meatball &amp; refrigerate. Sauté soffritto in butter (8–10m), brick-red tomato paste &amp; garlic (2m), reduce red wine by half (3–4m), add San Marzano tomatoes, broth, bay leaves &amp; red pepper flakes; bring to simmer.</div>
+            </div>
+          </li>
+
+          <li class="timeline-item highlight-critical" data-check-id="tl-sun-3" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="tl-time-col">
+              <span class="tl-time-badge" data-offset="-280">11:20 AM</span>
+              <span class="tl-duration">2–2.5 hrs</span>
+            </div>
+            <div class="tl-body">
+              <div class="tl-title">Phase 2: Assemble OTT Rig &amp; Smoke at 250°F → 155°F</div>
+              <div class="tl-desc">Dutch oven uncovered on grate, wire rack on rim, giant meatball centered above the sauce. Insert probe and smoke until <strong>155°F (68°C) internal</strong> with dark smoky bark.</div>
+              <button type="button" class="inline-timer-btn" onclick="event.stopPropagation(); openTimer('ott');">⏱️ Start 2.5h OTT Timer</button>
+            </div>
+          </li>
+
+          <li class="timeline-item" data-check-id="tl-sun-4" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="tl-time-col">
+              <span class="tl-time-badge" data-offset="-190">12:50 PM</span>
+              <span class="tl-duration">1.5-hr mark</span>
+            </div>
+            <div class="tl-body">
+              <div class="tl-title">Sauce Thickness Check &amp; Ricotta Strain Check</div>
+              <div class="tl-desc">Peek at the Dutch oven at the 1.5-hour mark—if sauce looks too thick, stir in <strong>1/2 cup water or beef broth</strong>. If you didn't strain ricotta Saturday, start its 30-min cheesecloth strain now!</div>
+              <button type="button" class="inline-timer-btn" onclick="event.stopPropagation(); openTimer('check');">⏱️ 1.5h Check Timer</button>
+            </div>
+          </li>
+
+          <li class="timeline-item" data-check-id="tl-sun-5" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="tl-time-col">
+              <span class="tl-time-badge" data-offset="-130">1:50 PM</span>
+              <span class="tl-duration">20 mins</span>
+            </div>
+            <div class="tl-body">
+              <div class="tl-title">Crumble Meatball &amp; 15-Min Velvety Milk Simmer</div>
+              <div class="tl-desc">Pull at 155°F internal. Chop/crumble into fine rustic bolognese pieces (keep smoky bark!), fold into sauce, discard bay leaves, stir in <strong>1 cup whole milk</strong>, and simmer uncovered 15 minutes. Taste &amp; season.</div>
+              <button type="button" class="inline-timer-btn" onclick="event.stopPropagation(); openTimer('simmer');">⏱️ Start 15m Simmer</button>
+            </div>
+          </li>
+
+          <li class="timeline-item" data-check-id="tl-sun-6" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="tl-time-col">
+              <span class="tl-time-badge" data-offset="-110">2:10 PM</span>
+              <span class="tl-duration">25 mins</span>
+            </div>
+            <div class="tl-body">
+              <div class="tl-title">Phase 3: Preheat 375°F, Whip Ricotta &amp; Build Layers</div>
+              <div class="tl-desc">Preheat oven or ramp smoker to <strong>375°F (190°C)</strong>. Do your <strong>Acidity Check</strong> (1 tsp balsamic/red wine vinegar if needed). Whip ricotta mix, toss mozz/provolone, and assemble Base + Layers 1–3 in deep 9×13 pan.</div>
+            </div>
+          </li>
+
+          <li class="timeline-item" data-check-id="tl-sun-7" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="tl-time-col">
+              <span class="tl-time-badge" data-offset="-85">2:35 PM</span>
+              <span class="tl-duration">35 mins</span>
+            </div>
+            <div class="tl-body">
+              <div class="tl-title">Phase 4: Bake Covered at 375°F (190°C)</div>
+              <div class="tl-desc">Spray underside of heavy-duty foil with nonstick spray, tent tightly over pan, and bake 35 minutes until bubbling vigorously around the edges.</div>
+              <button type="button" class="inline-timer-btn" onclick="event.stopPropagation(); openTimer('covered');">⏱️ Start 35m Covered Bake</button>
+            </div>
+          </li>
+
+          <li class="timeline-item" data-check-id="tl-sun-8" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="tl-time-col">
+              <span class="tl-time-badge" data-offset="-50">3:10 PM</span>
+              <span class="tl-duration">15–20 mins</span>
+            </div>
+            <div class="tl-body">
+              <div class="tl-title">Remove Foil &amp; Brown the Top Crust</div>
+              <div class="tl-desc">Bake uncovered 15–20 minutes until top cheese is golden brown with blistered spots. Optional: broil 1–2 minutes at the very end, watching closely.</div>
+              <button type="button" class="inline-timer-btn" onclick="event.stopPropagation(); openTimer('brown');">⏱️ Start 18m Brown Timer</button>
+            </div>
+          </li>
+
+          <li class="timeline-item highlight-critical" data-check-id="tl-sun-9" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="tl-time-col">
+              <span class="tl-time-badge" data-offset="-30">3:30 PM</span>
+              <span class="tl-duration">30m Mandatory</span>
+            </div>
+            <div class="tl-body">
+              <div class="tl-title">The Mandatory 30-Minute Rest (Do Not Cut Early!)</div>
+              <div class="tl-desc">Pull from heat and rest on counter for 30 full minutes so starches &amp; fats set into razor-sharp architectural competition layers.</div>
+              <button type="button" class="inline-timer-btn" onclick="event.stopPropagation(); openTimer('rest');">⏱️ Start 30m Rest Timer</button>
+            </div>
+          </li>
+
+          <li class="timeline-item highlight-turnin" data-check-id="tl-sun-10" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="tl-time-col">
+              <span class="tl-time-badge" data-offset="0">4:00 PM</span>
+              <span class="tl-duration">🏆 TURN-IN</span>
+            </div>
+            <div class="tl-body">
+              <div class="tl-title">Garnish, Slice &amp; Present Competition Squares!</div>
+              <div class="tl-desc">Garnish with fresh basil ribbons and flaky sea salt right before serving. Plate center-cut squares for uniform height (or crisp edge cuts for texture contrast).</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 2: INGREDIENTS & INTERACTIVE SHOPPING LIST                  -->
+    <!-- =================================================================== -->
+    <details class="recipe-accordion" id="sec-ingredients" open>
+      <summary class="accordion-header">
+        <div class="header-left">
+          <div class="header-icon-badge">🛒</div>
+          <div class="header-title-wrap">
+            <h2 class="accordion-title">Ingredients &amp; Shopping Checklist</h2>
+            <span class="accordion-subtitle">4 components • Tap items to cross off at the store</span>
+          </div>
+        </div>
+        <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </summary>
+
+      <div class="accordion-content">
+        <!-- Pan Scaler -->
+        <div class="scaler-bar">
+          <span class="scaler-label">Batch Scale:</span>
+          <div class="scaler-btns">
+            <button type="button" class="scale-btn active" onclick="setScale(1, this)">1x (1 Pan • 12 Cuts)</button>
+            <button type="button" class="scale-btn" onclick="setScale(2, this)">2x (2 Pans • 24 Cuts)</button>
+          </div>
+        </div>
+
+        <!-- Consolidated Shopping Totals for Repeated Pantry/Dairy Items -->
+        <div class="totals-callout">
+          <div class="totals-callout-title">🧮 Combined Store Totals (Items Used Across Multiple Sections)</div>
+          <div class="totals-chips">
+            <span class="total-chip">Parmigiano-Reggiano: <strong data-base="1.75" data-unit="cups">1¾ cups</strong></span>
+            <span class="total-chip">Whole Milk: <strong data-base="1.333" data-unit="cups">1⅓ cups</strong></span>
+            <span class="total-chip">Garlic: <strong data-base="1" data-unit="whole head">1 whole head</strong> + <strong data-base="7" data-unit="cloves">7 cloves</strong></span>
+            <span class="total-chip">Eggs: <strong data-base="2" data-unit="large">2 large</strong> (<span id="eggs-breakdown">1 whole + 1 yolk</span>)</span>
+            <span class="total-chip">Fresh Basil: <strong>1 large bunch</strong></span>
+            <span class="total-chip">Acidity Backup: <strong>Balsamic or Red Wine Vinegar</strong></span>
+          </div>
+        </div>
+
+        <!-- GROUP 1: THE OVER-THE-TOP MEATBALL -->
+        <div class="ing-group-header">
+          <span class="ing-group-title">1. The Over-the-Top Meatball</span>
+          <span class="ing-group-count">11 Items</span>
+        </div>
+        <ul class="ingredients-list">
+          <li class="ingredient-item" data-check-id="ing-1-1" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="ing-content"><span class="ing-amount" data-base="1.5" data-unit="lbs">1.5 lbs</span><span class="ing-text">80/20 ground chuck</span></div>
+          </li>
+          <li class="ingredient-item" data-check-id="ing-1-2" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="ing-content"><span class="ing-amount" data-base="1" data-unit="lb">1 lb</span><span class="ing-text">bulk hot or sweet Italian pork sausage (casings removed)</span></div>
+          </li>
+          <li class="ingredient-item" data-check-id="ing-1-3" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="ing-content"><span class="ing-amount" data-base="4" data-unit="oz">4 oz</span><span class="ing-text">diced pancetta, finely minced</span><span class="special-badge key">Fat &amp; Umami</span></div>
+          </li>
+          <li class="ingredient-item" data-check-id="ing-1-4" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="ing-content"><span class="ing-amount" data-base="0.5" data-unit="cup">1/2 cup</span><span class="ing-text">panko breadcrumbs</span></div>
+          </li>
+          <li class="ingredient-item" data-check-id="ing-1-5" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="ing-content"><span class="ing-amount" data-base="0.333" data-unit="cup">1/3 cup</span><span class="ing-text">whole milk (for soaking panko)</span></div>
+          </li>
+          <li class="ingredient-item" data-check-id="ing-1-6" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="ing-content"><span class="ing-amount" data-base="1" data-unit="large">1 large</span><span class="ing-text">egg, lightly beaten</span></div>
+          </li>
+          <li class="ingredient-item" data-check-id="ing-1-7" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="ing-content"><span class="ing-amount" data-base="0.5" data-unit="cup">1/2 cup</span><span class="ing-text">freshly grated Parmigiano-Reggiano</span></div>
+          </li>
+          <li class="ingredient-item" data-check-id="ing-1-8" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="ing-content"><span class="ing-amount" data-base="3" data-unit="cloves">3 cloves</span><span class="ing-text">garlic, microplaned or minced</span></div>
+          </li>
+          <li class="ingredient-item" data-check-id="ing-1-9" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="ing-content"><span class="ing-amount" data-base="1" data-unit="tbsp">1 tbsp</span><span class="ing-text">fresh oregano, finely chopped</span></div>
+          </li>
+          <li class="ingredient-item" data-check-id="ing-1-10" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="ing-content"><span class="ing-amount" data-base="1.5" data-unit="tsp">1.5 tsp</span><span class="ing-text">kosher salt</span></div>
+          </li>
+          <li class="ingredient-item" data-check-id="ing-1-11" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="ing-content"><span class="ing-amount" data-base="1" data-unit="tsp">1 tsp</span><span class="ing-text">freshly cracked black pepper</span></div>
+          </li>
+        </ul>
+
+        <!-- GROUP 2: THE SMOKED BOLOGNESE BASE -->
+        <div class="ing-group-header">
+          <span class="ing-group-title">2. The Smoked Bolognese Base</span>
+          <span class="ing-group-count">13 Items</span>
+        </div>
+        <ul class="ingredients-list">
+          <li class="ingredient-item" data-check-id="ing-2-1" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="ing-content"><span class="ing-amount" data-base="2" data-unit="tbsp">2 tbsp</span><span class="ing-text">unsalted butter</span></div>
+          </li>
+          <li class="ingredient-item" data-check-id="ing-2-2" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="ing-content"><span class="ing-amount" data-base="1" data-unit="large">1 large</span><span class="ing-text">yellow onion, finely diced</span></div>
+          </li>
+          <li class="ingredient-item" data-check-id="ing-2-3" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="ing-content"><span class="ing-amount" data-base="2" data-unit="medium">2 medium</span><span class="ing-text">carrots, finely diced (brunoise)</span></div>
+          </li>
+          <li class="ingredient-item" data-check-id="ing-2-4" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="ing-content"><span class="ing-amount" data-base="2" data-unit="stalks">2 stalks</span><span class="ing-text">celery, finely diced (brunoise)</span></div>
+          </li>
+          <li class="ingredient-item" data-check-id="ing-2-5" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="ing-content"><span class="ing-amount" data-base="4" data-unit="cloves">4 cloves</span><span class="ing-text">garlic, minced</span></div>
+          </li>
+          <li class="ingredient-item" data-check-id="ing-2-6" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="ing-content"><span class="ing-amount" data-base="3" data-unit="tbsp">3 tbsp</span><span class="ing-text">double-concentrated tomato paste</span></div>
+          </li>
+          <li class="ingredient-item" data-check-id="ing-2-7" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="ing-content"><span class="ing-amount" data-base="0.75" data-unit="cup">3/4 cup</span><span class="ing-text">dry red wine (Chianti, Sangiovese, or Cabernet)</span></div>
+          </li>
+          <li class="ingredient-item" data-check-id="ing-2-8" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="ing-content"><span class="ing-amount" data-base="2" data-unit="cans (28 oz each)">2 cans (28 oz each)</span><span class="ing-text">crushed San Marzano tomatoes</span></div>
+          </li>
+          <li class="ingredient-item" data-check-id="ing-2-9" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="ing-content"><span class="ing-amount" data-base="0.5" data-unit="cup">1/2 cup</span><span class="ing-text">beef bone broth</span><span class="ing-note">Keep an extra 1/2 cup handy in case sauce thickens at the 1.5-hour mark.</span></div>
+          </li>
+          <li class="ingredient-item" data-check-id="ing-2-10" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="ing-content"><span class="ing-amount" data-base="1" data-unit="cup">1 cup</span><span class="ing-text">whole milk</span><span class="special-badge key">Post-Smoke</span><span class="ing-note">Added after smoking to tenderize the meat and round out acidity.</span></div>
+          </li>
+          <li class="ingredient-item" data-check-id="ing-2-11" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="ing-content"><span class="ing-amount" data-base="2" data-unit="bay leaves">2</span><span class="ing-text">bay leaves</span></div>
+          </li>
+          <li class="ingredient-item" data-check-id="ing-2-12" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="ing-content"><span class="ing-amount" data-base="1" data-unit="tsp">1 tsp</span><span class="ing-text">crushed red pepper flakes (for subtle back-heat)</span><span class="special-badge opt">Optional</span></div>
+          </li>
+          <li class="ingredient-item" data-check-id="ing-2-13" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="ing-content"><span class="ing-text">Kosher salt and black pepper, to taste</span></div>
+          </li>
+        </ul>
+
+        <!-- GROUP 3: WHIPPED ROASTED-GARLIC RICOTTA -->
+        <div class="ing-group-header">
+          <span class="ing-group-title">3. Whipped Roasted-Garlic Ricotta</span>
+          <span class="ing-group-count">7 Items</span>
+        </div>
+        <ul class="ingredients-list">
+          <li class="ingredient-item" data-check-id="ing-3-1" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="ing-content"><span class="ing-amount" data-base="24" data-unit="oz (3 cups)">24 oz (3 cups)</span><span class="ing-text">whole-milk ricotta</span><span class="special-badge warn">Strain 30m</span><span class="ing-note">Strained in a cheesecloth-lined sieve for 30 minutes (prevents watery layers).</span></div>
+          </li>
+          <li class="ingredient-item" data-check-id="ing-3-2" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="ing-content"><span class="ing-amount" data-base="1" data-unit="whole head">1 whole head</span><span class="ing-text">of garlic, roasted and squeezed into a paste (or 2 tsp garlic confit)</span></div>
+          </li>
+          <li class="ingredient-item" data-check-id="ing-3-3" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="ing-content"><span class="ing-amount" data-base="1" data-unit="large">1 large</span><span class="ing-text">egg yolk (adds richness and binds the layer)</span></div>
+          </li>
+          <li class="ingredient-item" data-check-id="ing-3-4" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="ing-content"><span class="ing-amount" data-base="0.75" data-unit="cup">3/4 cup</span><span class="ing-text">freshly grated Parmigiano-Reggiano</span></div>
+          </li>
+          <li class="ingredient-item" data-check-id="ing-3-5" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="ing-content"><span class="ing-amount" data-base="0.25" data-unit="cup">1/4 cup</span><span class="ing-text">fresh basil, finely chiffonaded</span></div>
+          </li>
+          <li class="ingredient-item" data-check-id="ing-3-6" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="ing-content"><span class="ing-amount" data-base="0.5" data-unit="tsp">1/2 tsp</span><span class="ing-text">freshly grated nutmeg</span></div>
+          </li>
+          <li class="ingredient-item" data-check-id="ing-3-7" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="ing-content"><span class="ing-amount" data-base="0.5" data-unit="tsp">1/2 tsp</span><span class="ing-text">kosher salt</span></div>
+          </li>
+        </ul>
+
+        <!-- GROUP 4: PASTA & CHEESE LAYERS -->
+        <div class="ing-group-header">
+          <span class="ing-group-title">4. Pasta &amp; Cheese Layers</span>
+          <span class="ing-group-count">5 Items</span>
+        </div>
+        <ul class="ingredients-list">
+          <li class="ingredient-item" data-check-id="ing-4-1" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="ing-content"><span class="ing-amount" data-base="1" data-unit="lb">1 lb</span><span class="ing-text">oven-ready (no-boil) bronze-die lasagna sheets, OR fresh egg pasta sheets</span></div>
+          </li>
+          <li class="ingredient-item" data-check-id="ing-4-2" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="ing-content"><span class="ing-amount" data-base="16" data-unit="oz">16 oz</span><span class="ing-text">low-moisture whole-milk mozzarella, freshly shredded</span><span class="special-badge warn">Block Only</span><span class="ing-note">Avoid pre-shredded bagged cheese; anti-caking agents prevent smooth melting.</span></div>
+          </li>
+          <li class="ingredient-item" data-check-id="ing-4-3" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="ing-content"><span class="ing-amount" data-base="4" data-unit="oz">4 oz</span><span class="ing-text">aged provolone, freshly shredded</span></div>
+          </li>
+          <li class="ingredient-item" data-check-id="ing-4-4" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="ing-content"><span class="ing-amount" data-base="0.5" data-unit="cup">1/2 cup</span><span class="ing-text">freshly grated Parmigiano-Reggiano (for the top crust)</span></div>
+          </li>
+          <li class="ingredient-item" data-check-id="ing-4-5" onclick="toggleCheckItem(this)">
+            <div class="ing-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="ing-content"><span class="ing-text">Fresh basil leaves and flaky sea salt, for garnish</span></div>
+          </li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 3: STEP-BY-STEP INSTRUCTIONS (4 PHASES)                     -->
+    <!-- =================================================================== -->
+    <details class="recipe-accordion" id="sec-steps" open>
+      <summary class="accordion-header">
+        <div class="header-left">
+          <div class="header-icon-badge red-accent">🔥</div>
+          <div class="header-title-wrap">
+            <h2 class="accordion-title">Step-by-Step Cook Instructions</h2>
+            <span class="accordion-subtitle">4 Phases • 13 Steps • Tap cards to track progress</span>
+          </div>
+        </div>
+        <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </summary>
+
+      <div class="accordion-content">
+
+        <!-- PHASE 1 -->
+        <div class="phase-banner">
+          <span class="phase-name">Phase 1: Prep &amp; Setup</span>
+          <span class="phase-meta">~45 mins • 250°F Pit</span>
+        </div>
+
+        <ol class="steps-list">
+          <li class="step-card" data-check-id="step-1" onclick="toggleStep(this)">
+            <div class="step-top-row">
+              <span class="step-badge"><span class="step-number">1</span><span>Configure the Smoker</span></span>
+              <span class="step-status-indicator">Tap when done</span>
+            </div>
+            <h3 class="step-title">Set Smoker to 250°F (121°C) Indirect</h3>
+            <p class="step-desc">
+              Set up your smoker for indirect cooking at <strong>250°F (121°C)</strong> using <strong>cherry</strong> or <strong>hickory</strong> wood chunks.
+            </p>
+            <div class="step-tip">
+              🪵 <strong>Wood Choice:</strong> Cherry gives a sweeter smoke and deep mahogany color; hickory brings bolder pitmaster punch.
+            </div>
+          </li>
+
+          <li class="step-card" data-check-id="step-2" onclick="toggleStep(this)">
+            <div class="step-top-row">
+              <span class="step-badge"><span class="step-number">2</span><span>Form the Meatball</span></span>
+              <span class="step-status-indicator">Tap when done</span>
+            </div>
+            <h3 class="step-title">Soak Panko &amp; Shape Giant 6–7" Loaf/Meatball</h3>
+            <p class="step-desc">
+              In a small bowl, soak the panko in the <strong>1/3 cup milk for 5 minutes</strong>. In a large bowl, gently combine the ground chuck, Italian sausage, minced pancetta, soaked panko, beaten egg, Parmigiano, garlic, oregano, salt, and pepper. Mix just until combined—<strong>do not overwork</strong>. Shape into one large, slightly flattened loaf/meatball (about <strong>6–7 inches wide</strong>) so it maximizes surface area for smoke. Refrigerate while you start the sauce base.
+            </p>
+          </li>
+
+          <li class="step-card" data-check-id="step-3" onclick="toggleStep(this)">
+            <div class="step-top-row">
+              <span class="step-badge"><span class="step-number">3</span><span>Start the Soffritto</span></span>
+              <span class="step-status-indicator">Tap when done</span>
+            </div>
+            <h3 class="step-title">Sauté Onion, Carrots &amp; Celery in Dutch Oven</h3>
+            <p class="step-desc">
+              Place an uncovered, smoker-safe <strong>5-to-6-quart Dutch oven</strong> (or deep foil roasting pan) on the stove over medium heat. Melt the butter, then add the onion, carrots, and celery with a pinch of salt. Cook for <strong>8–10 minutes</strong> until softened and translucent.
+            </p>
+          </li>
+
+          <li class="step-card" data-check-id="step-4" onclick="toggleStep(this)">
+            <div class="step-top-row">
+              <span class="step-badge"><span class="step-number">4</span><span>Deglaze &amp; Build Base</span></span>
+              <span class="step-status-indicator">Tap when done</span>
+            </div>
+            <h3 class="step-title">Caramelize Paste, Reduce Wine &amp; Simmer Base</h3>
+            <p class="step-desc">
+              Stir in the garlic and tomato paste, cooking for <strong>2 minutes</strong> until the paste darkens to a brick red. Pour in the red wine and simmer for <strong>3–4 minutes</strong> until reduced by half. Stir in the crushed San Marzano tomatoes, beef broth, bay leaves, and red pepper flakes. Bring to a simmer, then remove from heat.
+            </p>
+          </li>
+        </ol>
+
+        <!-- PHASE 2 -->
+        <div class="phase-banner phase-smoke">
+          <span class="phase-name">Phase 2: The Over-the-Top Smoke</span>
+          <span class="phase-meta">2–2.5 hrs • Pull at 155°F</span>
+        </div>
+
+        <ol class="steps-list">
+          <li class="step-card" data-check-id="step-5" onclick="toggleStep(this)">
+            <div class="step-top-row">
+              <span class="step-badge"><span class="step-number">5</span><span>Assemble the OTT Rig</span></span>
+              <span class="step-status-indicator">Tap when done</span>
+            </div>
+            <h3 class="step-title">Suspend Giant Meatball Directly Over the Sauce</h3>
+            <p class="step-desc">
+              Place the uncovered Dutch oven of tomato base directly on the smoker grate. Set a sturdy wire cooling rack directly over the rim of the Dutch oven, and place the giant meatball in the center of the rack so <strong>all drippings fall straight into the sauce</strong>.
+            </p>
+          </li>
+
+          <li class="step-card" data-check-id="step-6" onclick="toggleStep(this)">
+            <div class="step-top-row">
+              <span class="step-badge"><span class="step-number">6</span><span>Smoke to 155°F Internal</span></span>
+              <span class="step-status-indicator">Tap when done</span>
+            </div>
+            <h3 class="step-title">Smoke at 250°F for 2 to 2.5 Hours</h3>
+            <p class="step-desc">
+              Close the lid and smoke at <strong>250°F for 2 to 2.5 hours</strong>, until the meatball reaches an internal temperature of <strong>155°F (68°C)</strong> and develops a dark, smoky bark.
+            </p>
+            <div class="step-tip red-tip">
+              ⏰ <strong>1.5-Hour Checkpoint:</strong> Check the sauce at the 1.5-hour mark; if it looks too thick, stir in <strong>1/2 cup of water or broth</strong>.
+            </div>
+            <div>
+              <button type="button" class="inline-timer-btn" onclick="event.stopPropagation(); openTimer('ott');">⏱️ 2.5h OTT Smoke</button>
+              <button type="button" class="inline-timer-btn" onclick="event.stopPropagation(); openTimer('check');">⏱️ 1.5h Sauce Check</button>
+            </div>
+          </li>
+
+          <li class="step-card" data-check-id="step-7" onclick="toggleStep(this)">
+            <div class="step-top-row">
+              <span class="step-badge"><span class="step-number">7</span><span>Crumble &amp; Finish Bolognese</span></span>
+              <span class="step-status-indicator">Tap when done</span>
+            </div>
+            <h3 class="step-title">Chop Bark, Add Whole Milk &amp; Simmer 15 Minutes</h3>
+            <p class="step-desc">
+              Remove the rack and Dutch oven from the smoker. Transfer the meatball to a cutting board, chop and crumble it into fine, rustic bolognese-sized pieces (<strong>keeping plenty of that smoky bark mixed throughout</strong>), and stir it directly into the smoked sauce. Remove the bay leaves, stir in the <strong>1 cup of whole milk</strong>, and simmer uncovered on the stovetop (or back in the smoker) for <strong>15 minutes</strong> until velvety. Taste and adjust salt and pepper.
+            </p>
+            <div class="step-tip">
+              🍋 <strong>Judge Acidity Check:</strong> Taste right before assembly—if the rich smoke &amp; meat feel heavy, stir in <strong>1 tsp balsamic vinegar or red wine vinegar</strong> to make the tomato and smoke flavors pop.
+            </div>
+            <button type="button" class="inline-timer-btn" onclick="event.stopPropagation(); openTimer('simmer');">⏱️ 15m Velvety Simmer</button>
+          </li>
+        </ol>
+
+        <!-- PHASE 3 -->
+        <div class="phase-banner phase-assemble">
+          <span class="phase-name">Phase 3: Assembly</span>
+          <span class="phase-meta">Deep 9×13 Pan • 3 Layers</span>
+        </div>
+
+        <ol class="steps-list">
+          <li class="step-card" data-check-id="step-8" onclick="toggleStep(this)">
+            <div class="step-top-row">
+              <span class="step-badge"><span class="step-number">8</span><span>Whip the Ricotta</span></span>
+              <span class="step-status-indicator">Tap when done</span>
+            </div>
+            <h3 class="step-title">Whisk Strained Ricotta Until Smooth &amp; Airy</h3>
+            <p class="step-desc">
+              While the sauce finishes, whisk the strained ricotta, roasted garlic paste, egg yolk, Parmigiano (3/4 cup), basil, nutmeg, and salt (1/2 tsp) until smooth and airy.
+            </p>
+          </li>
+
+          <li class="step-card" data-check-id="step-9" onclick="toggleStep(this)">
+            <div class="step-top-row">
+              <span class="step-badge"><span class="step-number">9</span><span>Toss the Cheeses</span></span>
+              <span class="step-status-indicator">Tap when done</span>
+            </div>
+            <h3 class="step-title">Combine Mozzarella &amp; Aged Provolone</h3>
+            <p class="step-desc">
+              Combine the freshly shredded low-moisture mozzarella (16 oz) and aged provolone (4 oz) in a bowl so they melt evenly across every layer.
+            </p>
+          </li>
+
+          <li class="step-card" data-check-id="step-10" onclick="toggleStep(this)">
+            <div class="step-top-row">
+              <span class="step-badge"><span class="step-number">10</span><span>Build the Layers</span></span>
+              <span class="step-status-indicator">Tap when done</span>
+            </div>
+            <h3 class="step-title">Assemble in a Deep 9×13-Inch Baking Dish</h3>
+            <p class="step-desc">
+              Follow the architectural stack below from bottom to top. Slightly overlap pasta sheets if using fresh; leave a <strong>1/4-inch gap around edges</strong> if using no-boil so they have room to expand.
+            </p>
+
+            <!-- VISUAL LAYER BLUEPRINT -->
+            <div class="layer-blueprint" onclick="event.stopPropagation()">
+              <div class="layer-blueprint-header">
+                <span class="layer-blueprint-title">📐 9×13 Layer Blueprint (Top → Bottom)</span>
+                <span class="layer-blueprint-sub">12 Competition Cuts</span>
+              </div>
+              <div class="layer-stack">
+                <div class="layer-row top-crust">
+                  <div class="layer-row-name">✨ Top Crust (Finish)</div>
+                  <div class="layer-row-detail"><strong>1/2 cup</strong> grated Parmigiano-Reggiano + final <strong>1/3</strong> mozzarella/provolone mix <em>(Garnish with fresh basil &amp; flaky sea salt after rest)</em></div>
+                </div>
+                <div class="layer-row l3">
+                  <div class="layer-row-name">Layer 3</div>
+                  <div class="layer-row-detail"><strong>Remaining bolognese</strong> (make sure all pasta edges are coated so they don't dry out!) + final layer of <strong>pasta sheets</strong></div>
+                </div>
+                <div class="layer-row l2">
+                  <div class="layer-row-name">Layer 2</div>
+                  <div class="layer-row-detail"><strong>1/3</strong> cheese mix + <strong>1.5 cups</strong> bolognese + <strong>remaining 1/2</strong> whipped ricotta + <strong>pasta sheets</strong></div>
+                </div>
+                <div class="layer-row l1">
+                  <div class="layer-row-name">Layer 1</div>
+                  <div class="layer-row-detail"><strong>1/3</strong> cheese mix + <strong>1.5 cups</strong> bolognese + <strong>first 1/2</strong> whipped ricotta + <strong>pasta sheets</strong> <em>(1/4" edge gap for no-boil)</em></div>
+                </div>
+                <div class="layer-row base">
+                  <div class="layer-row-name">Pan Base</div>
+                  <div class="layer-row-detail"><strong>1 cup</strong> smoked bolognese spread evenly across the bottom of the 9×13 dish</div>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ol>
+
+        <!-- PHASE 4 -->
+        <div class="phase-banner phase-bake">
+          <span class="phase-name">Phase 4: Bake &amp; Mandatory Rest</span>
+          <span class="phase-meta">375°F • 55m Bake + 30m Rest</span>
+        </div>
+
+        <ol class="steps-list">
+          <li class="step-card" data-check-id="step-11" onclick="toggleStep(this)">
+            <div class="step-top-row">
+              <span class="step-badge"><span class="step-number">11</span><span>Bake Covered</span></span>
+              <span class="step-status-indicator">Tap when done</span>
+            </div>
+            <h3 class="step-title">Tent with Sprayed Foil &amp; Bake 35 Mins at 375°F</h3>
+            <p class="step-desc">
+              Spray the underside of a sheet of heavy-duty aluminum foil with nonstick spray (so cheese doesn't stick) and tent tightly over the pan. Bake at <strong>375°F (190°C)</strong>—either in your oven or back on the smoker—for <strong>35 minutes</strong> until bubbling vigorously around the edges.
+            </p>
+            <button type="button" class="inline-timer-btn" onclick="event.stopPropagation(); openTimer('covered');">⏱️ 35m Covered Bake</button>
+          </li>
+
+          <li class="step-card" data-check-id="step-12" onclick="toggleStep(this)">
+            <div class="step-top-row">
+              <span class="step-badge"><span class="step-number">12</span><span>Brown the Top</span></span>
+              <span class="step-status-indicator">Tap when done</span>
+            </div>
+            <h3 class="step-title">Bake Uncovered 15–20 Mins Until Blistered</h3>
+            <p class="step-desc">
+              Remove the foil and bake uncovered for <strong>15–20 minutes</strong> until the top cheese is golden brown with blistered spots. (Optional: broil for <strong>1–2 minutes</strong> at the very end, watching closely).
+            </p>
+            <button type="button" class="inline-timer-btn" onclick="event.stopPropagation(); openTimer('brown');">⏱️ 18m Brown Top</button>
+          </li>
+
+          <li class="step-card" data-check-id="step-13" onclick="toggleStep(this)">
+            <div class="step-top-row">
+              <span class="step-badge"><span class="step-number">13</span><span>The Mandatory Rest</span></span>
+              <span class="step-status-indicator">Tap when done</span>
+            </div>
+            <h3 class="step-title">Rest 30 Minutes, Garnish &amp; Slice Razor-Sharp Squares</h3>
+            <p class="step-desc">
+              Remove from heat and let the lasagna rest on the counter for <strong>30 minutes</strong> before slicing. This allows the starches and fats to set so your competition squares hold razor-sharp architectural layers on the plate. Garnish with <strong>fresh basil ribbons</strong> and a pinch of <strong>flaky sea salt</strong> right before serving.
+            </p>
+            <div class="step-tip green-tip">
+              🏆 <strong>Competition Plating:</strong> Hold the knife until the full 30 minutes are up! Wipe your blade clean with a damp towel between cuts for picture-perfect side walls.
+            </div>
+            <button type="button" class="inline-timer-btn" onclick="event.stopPropagation(); openTimer('rest');">⏱️ 30m Mandatory Rest</button>
+          </li>
+        </ol>
+
+      </div>
+    </details>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 4: COMPETITION PRO-TIPS FOR JUDGES                          -->
+    <!-- =================================================================== -->
+    <details class="recipe-accordion" id="sec-tips" open>
+      <summary class="accordion-header">
+        <div class="header-left">
+          <div class="header-icon-badge gold-accent">🏆</div>
+          <div class="header-title-wrap">
+            <h2 class="accordion-title">Competition Pro-Tips for Judges</h2>
+            <span class="accordion-subtitle">Plating, palate balance &amp; structural perfection</span>
+          </div>
+        </div>
+        <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </summary>
+
+      <div class="accordion-content">
+        <div class="notes-grid">
+          <div class="note-card judge-card">
+            <div class="note-title">📐 Corner &amp; Edge Cuts</div>
+            <div class="note-body">
+              If allowed to plate your own entry, serve <strong>center-cut squares for uniform height</strong>, or crisp up the edges slightly more for texture contrast.
+            </div>
+          </div>
+
+          <div class="note-card judge-card">
+            <div class="note-title">🍷 Acidity Check (Palate Brightness)</div>
+            <div class="note-body">
+              Smoked meat and rich cheese can feel heavy on a judge's palate. Taste your finished bolognese right before assembly—if it needs brightness, stir in <strong>1 teaspoon of balsamic vinegar or red wine vinegar</strong> to make the tomato and smoke flavors pop.
+            </div>
+          </div>
+
+          <div class="note-card">
+            <div class="note-title">🧀 Why Freshly Shredded Block Cheese &amp; Strained Ricotta?</div>
+            <div class="note-body">
+              Pre-shredded bagged cheeses are coated in cellulose/potato starch anti-caking agents that make melted cheese grainy instead of stretchy and smooth. Straining whole-milk ricotta in cheesecloth for at least 30 minutes removes excess whey so your squares stand tall without weeping liquid on the judge's plate.
+            </div>
+          </div>
+
+          <div class="note-card">
+            <div class="note-title">🪵 Cherry vs. Hickory Wood Chunks</div>
+            <div class="note-body">
+              <strong>Cherry</strong> delivers a sweeter, fruitier smoke and deep mahogany color on the OTT meatball bark—ideal for balanced Italian-BBQ judging. <strong>Hickory</strong> brings bolder traditional pitmaster punch. Aim for clean, thin blue smoke at 250°F so the sauce never turns bitter.
+            </div>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 5: OTT RIG & GEAR CHECKLIST                                 -->
+    <!-- =================================================================== -->
+    <details class="recipe-accordion" id="sec-equipment">
+      <summary class="accordion-header">
+        <div class="header-left">
+          <div class="header-icon-badge green-accent">🍳</div>
+          <div class="header-title-wrap">
+            <h2 class="accordion-title">OTT Rig &amp; Equipment Checklist</h2>
+            <span class="accordion-subtitle">Everything needed at the stove &amp; pit</span>
+          </div>
+        </div>
+        <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </summary>
+
+      <div class="accordion-content">
+        <div class="notes-grid">
+          <div class="note-card">
+            <div class="note-title">🍲 5–6 Qt Smoker-Safe Dutch Oven + Sturdy Wire Cooling Rack</div>
+            <div class="note-body">
+              The heart of the Over-the-Top rig: the rack sits directly over the uncovered rim of the Dutch oven (or deep foil roasting pan) so every drop of smoked chuck, sausage, and pancetta fat drips straight into the San Marzano sauce.
+            </div>
+          </div>
+          <div class="note-card">
+            <div class="note-title">🌡️ Leave-In / Instant-Read Meat Thermometer</div>
+            <div class="note-body">
+              Track the giant meatball's center precisely to <strong>155°F (68°C)</strong>—cooked through with dark smoky bark, yet still juicy before crumbling into the sauce.
+            </div>
+          </div>
+          <div class="note-card">
+            <div class="note-title">🥘 Deep 9×13-Inch Baking Dish + Heavy-Duty Foil &amp; Nonstick Spray</div>
+            <div class="note-body">
+              Use a deep pan to hold all 3 generous layers without boil-over. Always spray the underside of the foil so your three-cheese crust stays intact when uncovering.
+            </div>
+          </div>
+          <div class="note-card">
+            <div class="note-title">🧺 Fine-Mesh Sieve, Cheesecloth &amp; Box Grater / Microplane</div>
+            <div class="note-body">
+              Essential for straining the 24 oz whole-milk ricotta, freshly shredding block mozzarella/provolone, grating Parmigiano-Reggiano, and microplaning fresh garlic &amp; whole nutmeg.
+            </div>
+          </div>
+          <div class="note-card">
+            <div class="note-title">🧤 Heavy-Duty Heat-Resistant BBQ Gloves</div>
+            <div class="note-body">
+              A 6-quart cast-iron Dutch oven loaded with simmering bolognese is heavy and blistering hot coming off the grates.
+            </div>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- INSTAGRAM SHOWCASE CARD -->
+    <section class="ig-promo-card">
+      <div class="ig-logo-wrap">
+        <img src="dad_grills_logo.png" alt="Dad Grills Logo" class="ig-logo-img">
+      </div>
+      <h3 class="ig-handle">Follow @dad_grills</h3>
+      <p class="ig-desc">
+        Competition cooks, over-the-top smoked classics, brisket rubs, cast iron sides, and backyard barbecue tips straight from the pit.
+      </p>
+      <a href="https://www.instagram.com/dad_grills" target="_blank" rel="noopener noreferrer" class="ig-action-link">
+        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        <span>View on Instagram</span>
+      </a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-logo-wrap">
+        <img src="dad_grills_logo.png" alt="Dad Grills" class="footer-logo">
+      </div>
+      <p class="footer-text">
+        Dad Grills Competition Cook Sheet • Over-the-Top Smoked Lasagna<br>
+        Checklists auto-save in your browser from Saturday prep through Sunday turn-in.
+      </p>
+      <div class="footer-links">
+        <a href="index.html" class="footer-link">🫘 Hickory Smoked Baked Beans</a>
+        <span class="footer-sep">•</span>
+        <a href="https://www.instagram.com/dad_grills" target="_blank" rel="noopener noreferrer" class="footer-link">@dad_grills</a>
+        <span class="footer-sep">•</span>
+        <a href="#" class="footer-link" onclick="window.print(); return false;">🖨️ Print Cook Sheet</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- MULTI-PRESET COMPETITION PIT TIMER MODAL -->
+  <div class="timer-overlay" id="timer-modal" onclick="closeTimerOnBackdrop(event)">
+    <div class="timer-card">
+      <button type="button" class="timer-close-btn" onclick="closeTimer()" aria-label="Close timer">✕</button>
+      <h3 class="timer-title" id="timer-title">🔥 OTT Smoke Timer</h3>
+      <p class="timer-target" id="timer-target">250°F Indirect → Target 155°F Internal</p>
+
+      <div class="timer-presets" id="timer-presets">
+        <button type="button" class="timer-preset-pill active" data-preset="ott" onclick="selectTimerPreset('ott')">2.5h OTT</button>
+        <button type="button" class="timer-preset-pill" data-preset="check" onclick="selectTimerPreset('check')">1.5h Check</button>
+        <button type="button" class="timer-preset-pill" data-preset="simmer" onclick="selectTimerPreset('simmer')">15m Simmer</button>
+        <button type="button" class="timer-preset-pill" data-preset="ricotta" onclick="selectTimerPreset('ricotta')">30m Ricotta</button>
+        <button type="button" class="timer-preset-pill" data-preset="covered" onclick="selectTimerPreset('covered')">35m Covered</button>
+        <button type="button" class="timer-preset-pill" data-preset="brown" onclick="selectTimerPreset('brown')">18m Brown</button>
+        <button type="button" class="timer-preset-pill" data-preset="rest" onclick="selectTimerPreset('rest')">30m Rest</button>
+      </div>
+
+      <div class="timer-display" id="timer-display">02:30:00</div>
+
+      <div class="timer-controls">
+        <button type="button" class="timer-btn start" id="timer-toggle-btn" onclick="toggleTimer()">Start</button>
+        <button type="button" class="timer-btn add-time" onclick="addTimerMinutes(5)">+5m</button>
+        <button type="button" class="timer-btn reset" onclick="resetTimer()">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast-msg"></div>
+
+  <script>
+    const STORAGE_KEY = 'dad_grills_ott_lasagna_v1';
+
+    /* =====================================================================
+       PERSISTENT STATE (Checks & Target Serve Time)
+       ===================================================================== */
+    function loadState() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || { checked: {}, serveMinutes: 960 };
+      } catch (e) {
+        return { checked: {}, serveMinutes: 960 };
+      }
+    }
+
+    function saveState(state) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    let appState = loadState();
+
+    function applySavedChecks() {
+      document.querySelectorAll('[data-check-id]').forEach(el => {
+        const id = el.getAttribute('data-check-id');
+        if (appState.checked[id]) {
+          if (el.classList.contains('step-card')) {
+            el.classList.add('completed');
+            const ind = el.querySelector('.step-status-indicator');
+            if (ind) ind.textContent = '✓ Completed';
+          } else {
+            el.classList.add('checked');
+          }
+        }
+      });
+      updateProgress();
+    }
+
+    function toggleCheckItem(el) {
+      const id = el.getAttribute('data-check-id');
+      const isChecked = el.classList.toggle('checked');
+      if (id) {
+        if (isChecked) appState.checked[id] = true;
+        else delete appState.checked[id];
+        saveState(appState);
+      }
+      updateProgress();
+    }
+
+    function toggleStep(el) {
+      const id = el.getAttribute('data-check-id');
+      const done = el.classList.toggle('completed');
+      const ind = el.querySelector('.step-status-indicator');
+      if (ind) ind.textContent = done ? '✓ Completed' : 'Tap when done';
+      if (id) {
+        if (done) appState.checked[id] = true;
+        else delete appState.checked[id];
+        saveState(appState);
+      }
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const items = document.querySelectorAll('[data-check-id]');
+      let done = 0;
+      items.forEach(el => {
+        if (el.classList.contains('checked') || el.classList.contains('completed')) done++;
+      });
+      const total = items.length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('progress-text').textContent = `${done} / ${total} Done (${pct}%)`;
+      document.getElementById('progress-fill').style.width = `${pct}%`;
+    }
+
+    function resetProgress() {
+      if (!confirm('Reset all checked schedule items, ingredients, and completed steps?')) return;
+      appState.checked = {};
+      saveState(appState);
+      document.querySelectorAll('[data-check-id]').forEach(el => {
+        el.classList.remove('checked', 'completed');
+        const ind = el.querySelector('.step-status-indicator');
+        if (ind) ind.textContent = 'Tap when done';
+      });
+      updateProgress();
+      showToast('All checklists reset');
+    }
+
+    /* =====================================================================
+       DYNAMIC SUNDAY SERVE TIME & LIVE COUNTDOWN (Target: Sun Dec 13, 2026)
+       ===================================================================== */
+    function formatMinutesTo12h(totalMins) {
+      let mins = ((totalMins % 1440) + 1440) % 1440;
+      const h24 = Math.floor(mins / 60);
+      const m = mins % 60;
+      const ampm = h24 >= 12 ? 'PM' : 'AM';
+      const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+      return `${h12}:${String(m).padStart(2, '0')} ${ampm}`;
+    }
+
+    function formatMinutesTo24h(totalMins) {
+      let mins = ((totalMins % 1440) + 1440) % 1440;
+      const h24 = Math.floor(mins / 60);
+      const m = mins % 60;
+      return `${String(h24).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+    }
+
+    function setServeMinutes(mins, silent = false) {
+      appState.serveMinutes = mins;
+      saveState(appState);
+
+      document.querySelectorAll('.time-preset-btn').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.mins) === mins);
+      });
+      const input = document.getElementById('custom-serve-time');
+      if (input) input.value = formatMinutesTo24h(mins);
+
+      // Update every Sunday offset badge
+      document.querySelectorAll('[data-offset]').forEach(badge => {
+        const offset = Number(badge.dataset.offset);
+        badge.textContent = formatMinutesTo12h(mins + offset);
+      });
+
+      // Update Hero banner references & accordion subtitle
+      document.getElementById('hero-serve-label').textContent = `Sunday, Dec 13 • ${formatMinutesTo12h(mins)}`;
+      document.getElementById('hero-ignite-time').textContent = formatMinutesTo12h(mins - 360);
+      document.getElementById('hero-rest-time').textContent = formatMinutesTo12h(mins - 30);
+      const schedSub = document.getElementById('schedule-subtitle');
+      if (schedSub) schedSub.textContent = `Starts tomorrow (Sat) → Sunday ${formatMinutesTo12h(mins)} turn-in`;
+
+      updateLiveCountdown();
+      if (!silent) showToast(`Schedule updated for Sunday ${formatMinutesTo12h(mins)} turn-in`);
+    }
+
+    function onCustomTimeChange(val) {
+      if (!val || !val.includes(':')) return;
+      const [h, m] = val.split(':').map(Number);
+      setServeMinutes(h * 60 + m);
+    }
+
+    function updateLiveCountdown() {
+      const mins = appState.serveMinutes || 960;
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      // Sunday, December 13, 2026 local time
+      const target = new Date(2026, 11, 13, h, m, 0);
+      const now = new Date();
+      const diffMs = target - now;
+      const el = document.getElementById('live-countdown');
+
+      if (diffMs <= 0) {
+        el.textContent = '🏆 Turn-In Time!';
+        return;
+      }
+      const totalSecs = Math.floor(diffMs / 1000);
+      const days = Math.floor(totalSecs / 86400);
+      const hrs = Math.floor((totalSecs % 86400) / 3600);
+      const remMins = Math.floor((totalSecs % 3600) / 60);
+
+      if (days > 0) {
+        el.textContent = `⏳ T-${days}d ${hrs}h ${remMins}m`;
+      } else {
+        const secs = totalSecs % 60;
+        el.textContent = `🔥 T-${hrs}h ${String(remMins).padStart(2, '0')}m ${String(secs).padStart(2, '0')}s`;
+      }
+    }
+
+    /* =====================================================================
+       PORTION SCALER (1x / 2x)
+       ===================================================================== */
+    function formatQty(val) {
+      const fractions = [
+        [0.25, '1/4'], [0.333, '1/3'], [0.5, '1/2'],
+        [0.666, '2/3'], [0.75, '3/4']
+      ];
+      const whole = Math.floor(val + 0.001);
+      const frac = val - whole;
+      if (frac < 0.05) return String(whole);
+      for (const [fVal, fStr] of fractions) {
+        if (Math.abs(frac - fVal) < 0.04) {
+          return whole > 0 ? `${whole} ${fStr}` : fStr;
+        }
+      }
+      return Number(val.toFixed(2)).toString();
+    }
+
+    function setScale(factor, btn) {
+      document.querySelectorAll('.scale-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('[data-base]').forEach(el => {
+        const base = parseFloat(el.dataset.base);
+        const unit = el.dataset.unit || '';
+        const scaled = base * factor;
+        let displayUnit = unit;
+        if (unit === 'lb' && scaled > 1) displayUnit = 'lbs';
+        if (unit === 'cup' && scaled > 1) displayUnit = 'cups';
+        if (unit === 'whole head' && scaled > 1) displayUnit = 'whole heads';
+        if (unit === 'oz (3 cups)') displayUnit = `oz (${scaled / 8} cups)`;
+        if (unit === 'bay leaves') {
+          el.textContent = formatQty(scaled);
+          return;
+        }
+        el.textContent = `${formatQty(scaled)} ${displayUnit}`.trim();
+      });
+
+      const eggsBreakdown = document.getElementById('eggs-breakdown');
+      if (eggsBreakdown) {
+        eggsBreakdown.textContent = `${factor} whole + ${factor} ${factor === 1 ? 'yolk' : 'yolks'}`;
+      }
+
+      showToast(factor === 1 ? 'Scaled to 1 pan (12 competition portions)' : 'Scaled to 2 pans (24 competition portions)');
+    }
+
+    /* =====================================================================
+       EXPAND / COLLAPSE ALL ACCORDIONS
+       ===================================================================== */
+    function toggleAllSections() {
+      const accordions = document.querySelectorAll('.recipe-accordion');
+      const allOpen = Array.from(accordions).every(d => d.open);
+      accordions.forEach(d => { d.open = !allOpen; });
+      updateToggleBtnText();
+    }
+
+    function updateToggleBtnText() {
+      const accordions = document.querySelectorAll('.recipe-accordion');
+      const allOpen = Array.from(accordions).every(d => d.open);
+      document.getElementById('toggle-all-btn').textContent = allOpen ? 'Collapse All' : 'Expand All';
+    }
+
+    document.querySelectorAll('.recipe-accordion').forEach(d => {
+      d.addEventListener('toggle', updateToggleBtnText);
+    });
+
+    /* =====================================================================
+       COPY SHOPPING LIST
+       ===================================================================== */
+    function copyShoppingList() {
+      const lines = ['🔥 DAD GRILLS — OTT SMOKED COMPETITION LASAGNA SHOPPING LIST', 'Target Turn-In: Sunday, Dec 13 at ' + formatMinutesTo12h(appState.serveMinutes || 960), ''];
+      const section = document.getElementById('sec-ingredients');
+      section.querySelectorAll('.ing-group-header, .ingredient-item').forEach(node => {
+        if (node.classList.contains('ing-group-header')) {
+          lines.push('— ' + node.querySelector('.ing-group-title').textContent.toUpperCase() + ' —');
+        } else if (!node.classList.contains('checked')) {
+          const amt = node.querySelector('.ing-amount')?.textContent || '';
+          const txt = node.querySelector('.ing-text')?.textContent || '';
+          lines.push(`[ ] ${amt} ${txt}`.replace(/\s+/g, ' ').trim());
+        }
+      });
+      lines.push('', '— EXTRAS —', '[ ] Cherry or hickory wood chunks', '[ ] Cheesecloth & heavy-duty foil + nonstick spray', '[ ] Balsamic or red wine vinegar (for acidity check)');
+      navigator.clipboard.writeText(lines.join('\n')).then(() => {
+        showToast('📋 Unchecked shopping list copied!');
+      }).catch(() => {
+        showToast('Could not copy automatically');
+      });
+    }
+
+    /* =====================================================================
+       COOK MODE (SCREEN WAKE LOCK)
+       ===================================================================== */
+    let wakeLock = null;
+    async function toggleWakeLock() {
+      const btn = document.getElementById('wake-lock-btn');
+      const label = document.getElementById('wake-lock-label');
+
+      if (!('wakeLock' in navigator)) {
+        showToast('Screen wake lock not supported in this browser');
+        return;
+      }
+
+      try {
+        if (wakeLock === null) {
+          wakeLock = await navigator.wakeLock.request('screen');
+          btn.classList.add('active');
+          label.textContent = 'Awake ON';
+          showToast('💡 Cook Mode ON: Screen will stay awake');
+          wakeLock.addEventListener('release', () => {
+            wakeLock = null;
+            btn.classList.remove('active');
+            label.textContent = 'Cook Mode';
+          });
+        } else {
+          await wakeLock.release();
+          wakeLock = null;
+          btn.classList.remove('active');
+          label.textContent = 'Cook Mode';
+          showToast('Cook Mode OFF');
+        }
+      } catch (err) {
+        showToast('Wake Lock error: ' + err.message);
+      }
+    }
+
+    /* =====================================================================
+       MULTI-PRESET COMPETITION PIT TIMERS
+       ===================================================================== */
+    const TIMER_PRESETS = {
+      ott:     { secs: 9000, title: '🔥 OTT Smoke Timer',      target: '250°F Indirect → Target 155°F Internal (2–2.5 hrs)', doneMsg: '🔥 Check meatball internal temp (target 155°F)!' },
+      check:   { secs: 5400, title: '🍲 1.5-Hr Sauce Check',   target: 'Add 1/2 cup water or broth if sauce looks too thick', doneMsg: '⏰ 1.5-Hr Mark! Check Dutch oven sauce consistency!' },
+      simmer:  { secs: 900,  title: '🥛 Velvety Milk Simmer',  target: 'Uncovered simmer after crumbling meatball & adding milk', doneMsg: '🥛 15-min milk simmer complete! Taste & acidity check!' },
+      ricotta: { secs: 1800, title: '🧀 Strain Ricotta',       target: 'Cheesecloth-lined sieve (prevents watery layers)', doneMsg: '🧀 Ricotta strained and ready to whip!' },
+      covered: { secs: 2100, title: '🥘 Covered Bake (375°F)', target: 'Sprayed heavy-duty foil tent until bubbling vigorously', doneMsg: '🥘 35m Covered Bake done! Pull foil to brown top!' },
+      brown:   { secs: 1080, title: '✨ Uncovered Brown Top',  target: '375°F for 15–20 mins until golden & blistered', doneMsg: '✨ Check top crust! Optional 1–2m broil, then rest!' },
+      rest:    { secs: 1800, title: '⏳ Mandatory 30m Rest',   target: 'Counter rest for razor-sharp competition layers', doneMsg: '🏆 30-Min Rest Complete! Garnish, slice & turn in!' }
+    };
+
+    let activePresetKey = 'ott';
+    let timerRemaining = TIMER_PRESETS.ott.secs;
+    let timerInterval = null;
+    let timerRunning = false;
+
+    function selectTimerPreset(key) {
+      if (!TIMER_PRESETS[key]) return;
+      clearInterval(timerInterval);
+      timerRunning = false;
+      activePresetKey = key;
+      const p = TIMER_PRESETS[key];
+      timerRemaining = p.secs;
+      document.getElementById('timer-title').textContent = p.title;
+      document.getElementById('timer-target').textContent = p.target;
+      document.querySelectorAll('.timer-preset-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.preset === key);
+      });
+      const toggleBtn = document.getElementById('timer-toggle-btn');
+      toggleBtn.textContent = 'Start';
+      toggleBtn.style.background = 'var(--primary)';
+      updateTimerDisplay();
+    }
+
+    function openTimer(presetKey) {
+      if (presetKey && !timerRunning) {
+        selectTimerPreset(presetKey);
+      } else if (presetKey && presetKey !== activePresetKey) {
+        showToast('Timer currently running — pause or switch preset inside');
+      }
+      document.getElementById('timer-modal').classList.add('open');
+    }
+
+    function closeTimer() {
+      document.getElementById('timer-modal').classList.remove('open');
+    }
+
+    function closeTimerOnBackdrop(e) {
+      if (e.target.id === 'timer-modal') closeTimer();
+    }
+
+    function updateTimerDisplay() {
+      const hrs = String(Math.floor(timerRemaining / 3600)).padStart(2, '0');
+      const mins = String(Math.floor((timerRemaining % 3600) / 60)).padStart(2, '0');
+      const secs = String(timerRemaining % 60).padStart(2, '0');
+      document.getElementById('timer-display').textContent = `${hrs}:${mins}:${secs}`;
+    }
+
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+        osc.frequency.setValueAtTime(880, ctx.currentTime + 0.16);
+        osc.frequency.setValueAtTime(1174.66, ctx.currentTime + 0.32);
+        gain.gain.setValueAtTime(0.3, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.9);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.9);
+      } catch (e) {}
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timer-toggle-btn');
+      if (!timerRunning) {
+        timerRunning = true;
+        btn.textContent = 'Pause';
+        btn.style.background = '#eab308';
+        timerInterval = setInterval(() => {
+          if (timerRemaining > 0) {
+            timerRemaining--;
+            updateTimerDisplay();
+          } else {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            btn.textContent = 'Done!';
+            btn.style.background = '#10b981';
+            playChime();
+            showToast(TIMER_PRESETS[activePresetKey].doneMsg);
+          }
+        }, 1000);
+      } else {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        btn.textContent = 'Resume';
+        btn.style.background = 'var(--primary)';
+      }
+    }
+
+    function addTimerMinutes(mins) {
+      timerRemaining += mins * 60;
+      updateTimerDisplay();
+      showToast(`+${mins} minutes added to timer`);
+    }
+
+    function resetTimer() {
+      selectTimerPreset(activePresetKey);
+    }
+
+    /* =====================================================================
+       SHARE & TOAST
+       ===================================================================== */
+    function shareRecipe() {
+      if (navigator.share) {
+        navigator.share({
+          title: 'Dad Grills - Over-the-Top Smoked Competition Lasagna',
+          text: 'OTT Smoked Competition Lasagna with full Saturday–Sunday 4pm cook gameplan!',
+          url: window.location.href
+        }).catch(() => {});
+      } else {
+        navigator.clipboard.writeText(window.location.href);
+        showToast('Link copied to clipboard!');
+      }
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast-msg');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2800);
+    }
+
+    /* =====================================================================
+       INIT
+       ===================================================================== */
+    applySavedChecks();
+    setServeMinutes(appState.serveMinutes || 960, true);
+    updateToggleBtnText();
+    setInterval(updateLiveCountdown, 1000);
+  </script>
+</body>
+</html>
